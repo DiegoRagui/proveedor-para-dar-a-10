@@ -14,6 +14,7 @@
   <!-- Supabase & html2canvas -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
 
   <style>
     :root {
@@ -1536,6 +1537,317 @@
       text-align: center;
     }
 
+    
+    /* ================= CINTILLO, TEMAS PÚBLICOS Y ETIQUETAS ================= */
+    #public-view {
+      --pub-bg: #ffffff;
+      --pub-surface: #ffffff;
+      --pub-subtle: #eff1f4;
+      --pub-text: #111827;
+      --pub-muted: #6b7280;
+      --pub-border: #e5e7eb;
+      --pub-accent: #1d4ed8;
+      --pub-accent-soft: #eff6ff;
+      --pub-accent-border: #bfdbfe;
+      --pub-accent-text: #1e3a8a;
+      background: var(--pub-bg);
+      color: var(--pub-text);
+    }
+    #public-view[data-theme="warm"] {
+      --pub-bg: #fdfbf7;
+      --pub-surface: #fdfbf7;
+      --pub-subtle: #f3ede2;
+      --pub-text: #292524;
+      --pub-muted: #78716c;
+      --pub-border: #e7dfd1;
+    }
+    #public-view[data-theme="soft-gray"] {
+      --pub-bg: #f3f4f6;
+      --pub-surface: #f9fafb;
+      --pub-subtle: #e5e7eb;
+      --pub-text: #111827;
+      --pub-muted: #6b7280;
+      --pub-border: #e5e7eb;
+    }
+    #public-view[data-theme="blush"] {
+      --pub-bg: #fff5f7;
+      --pub-surface: #fff5f7;
+      --pub-subtle: #fce7f3;
+      --pub-text: #1f2937;
+      --pub-muted: #6b7280;
+      --pub-border: #fbcfe8;
+    }
+    #public-view[data-theme="dark"] {
+      --pub-bg: #0f172a;
+      --pub-surface: #111827;
+      --pub-subtle: #1e293b;
+      --pub-text: #f8fafc;
+      --pub-muted: #94a3b8;
+      --pub-border: #1e293b;
+      --pub-accent-soft: rgba(59, 130, 246, 0.16);
+      --pub-accent-border: rgba(96, 165, 250, 0.35);
+      --pub-accent-text: #bfdbfe;
+    }
+    #public-view .pub-header,
+    #public-view .pub-welcome,
+    #public-view .pub-filters,
+    #public-view .pub-grid {
+      background: var(--pub-bg);
+      border-color: var(--pub-border);
+    }
+    #public-view .pub-brand,
+    #public-view .pub-welcome h1,
+    #public-view .pub-name,
+    #public-view .pub-price-row .val {
+      color: var(--pub-text);
+    }
+    #public-view .pub-welcome p,
+    #public-view .pub-meta-line,
+    #public-view .pub-price-row .lbl {
+      color: var(--pub-muted);
+    }
+    #public-view .pub-price-row.gran .val {
+      color: var(--pub-accent);
+    }
+    #public-view .search-input {
+      background: var(--pub-subtle);
+      color: var(--pub-text);
+    }
+    #public-view .search-input:focus {
+      background: var(--pub-surface);
+      border-color: var(--pub-border);
+    }
+    #public-view .pill {
+      background: var(--pub-surface);
+      border-color: var(--pub-border);
+      color: var(--pub-muted);
+    }
+    #public-view .pill.active {
+      background: var(--pub-accent);
+      border-color: var(--pub-accent);
+      color: #fff;
+    }
+    #public-view .pub-card.in-cart .pub-thumb {
+      box-shadow: 0 0 0 2px var(--pub-accent);
+    }
+    #public-view .pub-add-btn.selected {
+      background: var(--pub-accent);
+      border-color: var(--pub-accent);
+    }
+    #public-view .price-rule-strip {
+      background: var(--pub-accent-soft);
+      border-color: var(--pub-accent-border);
+      color: var(--pub-accent-text);
+    }
+    #public-view[data-theme="dark"] .pub-thumb {
+      background: #1e293b;
+    }
+    #public-view[data-theme="dark"] .pub-header {
+      background: rgba(15, 23, 42, 0.96);
+    }
+    #public-view[data-theme="dark"] .pub-filters {
+      background: rgba(15, 23, 42, 0.96);
+    }
+    #public-view[data-theme="dark"] .pub-add-btn {
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .pub-announcement {
+      background: var(--pub-accent, #111827);
+      color: #ffffff;
+      text-align: center;
+      padding: 7px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .badge-special {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      color: #fff;
+      font-size: 0.54rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+    .badge-oferta { background: #dc2626; }
+    .badge-ultimas { background: #d97706; }
+    .badge-top { background: #111827; color: #fde68a; }
+    .tiny-tag.badge-tag { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    /* Bulk selection mode in Productos */
+    .bulk-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bulk-check.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .bulk-bar-box {
+      max-width: 796px;
+      margin: 0 auto;
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      pointer-events: auto;
+      box-shadow: 0 10px 26px rgba(17, 24, 39, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bulk-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .bulk-bar-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .bulk-act-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .bulk-act-btn:active { background: rgba(255, 255, 255, 0.25); }
+
+    /* Theme & Switch Controls in Ajustes */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .theme-opt {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .theme-opt.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      color: var(--text);
+    }
+    .theme-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    .accent-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .accent-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      position: relative;
+    }
+    .accent-swatch.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
+    }
+
+    .qr-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .qr-preview-box canvas {
+      border-radius: 8px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receipt-capture-area, #receipt-capture-area *,
@@ -1559,7 +1871,8 @@
   <!-- ================================================================ -->
   <!-- VISTA PÚBLICA (EXCLUSIVA PARA CLIENTES — SIN # NI ADMIN)         -->
   <!-- ================================================================ -->
-  <div id="public-view">
+  <div id="public-view" data-theme="classic">
+    <div id="pub-announcement" class="pub-announcement hidden"></div>
     <header class="pub-header">
       <div class="pub-header-inner">
         <div class="pub-brand-wrap">
@@ -1742,6 +2055,8 @@
             </button>
             <button type="button" class="icon-btn hidden" id="btn-rc-corte" onclick="openCorteSheet()">Corte</button>
             <button type="button" class="icon-btn hidden" id="btn-rc-csv" onclick="exportReceiptsCSV()">CSV</button>
+            <button type="button" class="icon-btn hidden" id="btn-prod-bulk" onclick="toggleBulkMode()">Seleccionar</button>
+            <button type="button" class="icon-btn hidden" id="btn-prod-csv" onclick="exportProductsCSV()">CSV</button>
           </div>
         </div>
       </header>
@@ -1823,10 +2138,28 @@
 
           <div id="admin-prod-wrap"></div>
 
-          <button type="button" class="fab-btn" onclick="openUploadSheet()">
+          <button type="button" class="fab-btn" id="prod-fab-btn" onclick="openUploadSheet()">
             <span style="font-size:1.15rem;line-height:1">+</span>
             <span>Producto</span>
           </button>
+
+          <div id="bulk-bar-wrap" class="checkout-bar-wrap hidden">
+            <div class="bulk-bar-box">
+              <div class="bulk-bar-top">
+                <span id="bulk-count-lbl">0 seleccionados</span>
+                <div style="display:flex;gap:10px">
+                  <button type="button" style="background:none;border:none;color:#93c5fd;font-size:0.76rem;font-weight:600;cursor:pointer" onclick="selectAllVisibleProducts()">Todos</button>
+                  <button type="button" style="background:none;border:none;color:#d1d5db;font-size:0.76rem;font-weight:600;cursor:pointer" onclick="clearBulkSelection()">Limpiar</button>
+                </div>
+              </div>
+              <div class="bulk-bar-actions">
+                <button type="button" class="bulk-act-btn" onclick="openBulkModal('status')">Estado</button>
+                <button type="button" class="bulk-act-btn" onclick="openBulkModal('category')">Categoría</button>
+                <button type="button" class="bulk-act-btn" onclick="openBulkModal('badge')">Etiqueta</button>
+                <button type="button" class="bulk-act-btn" onclick="openBulkModal('prices')">Precios</button>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ADMIN TAB 4: AJUSTES (DISEÑO TARJETAS + ÍCONO IPHONE) -->
@@ -1845,6 +2178,7 @@
                 <button type="button" class="btn btn-sm btn-dark" onclick="copyStoreLink()">Copiar enlace</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="goPublic()">Ver tienda</button>
               </div>
+              <button type="button" class="btn btn-sm btn-outline btn-block" style="margin-bottom:12px" onclick="openQrModal()">Código QR descargable</button>
               <div class="logo-preview-row">
                 <div style="flex:1;min-width:0">
                   <div style="font-size:0.78rem;font-weight:600">Ícono de acceso directo en iPhone</div>
@@ -1860,6 +2194,59 @@
                 <button type="button" class="btn btn-sm btn-outline" style="flex:1" id="btn-choose-logo" onclick="document.getElementById('set-logo-file').click()">Cambiar logo e ícono</button>
                 <button type="button" class="btn btn-sm btn-ghost btn-danger-ghost hidden" id="btn-remove-logo" onclick="confirmRemoveLogo()">Restaurar</button>
               </div>
+            </div>
+
+            <div class="set-card">
+              <div class="set-card-title">Cintillo de avisos y apariencia</div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600">Mostrar cintillo superior</div>
+                  <div style="font-size:0.7rem;color:var(--muted)">Franja arriba del catálogo público</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="set-banner-enabled" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label>Texto del aviso</label>
+                <input type="text" id="set-banner-text" class="input" placeholder="Ej. Llegó mercancía nueva · Envíos a todo México" />
+              </div>
+
+              <div class="form-group" style="margin-bottom:8px">
+                <label>Fondo de la tienda</label>
+                <div class="theme-grid" id="set-theme-grid">
+                  <button type="button" class="theme-opt active" data-theme="classic" onclick="pickThemeBg('classic')">
+                    <span class="theme-dot" style="background:#ffffff"></span><span>Blanco</span>
+                  </button>
+                  <button type="button" class="theme-opt" data-theme="warm" onclick="pickThemeBg('warm')">
+                    <span class="theme-dot" style="background:#f5efe4"></span><span>Crema</span>
+                  </button>
+                  <button type="button" class="theme-opt" data-theme="soft-gray" onclick="pickThemeBg('soft-gray')">
+                    <span class="theme-dot" style="background:#e5e7eb"></span><span>Gris</span>
+                  </button>
+                  <button type="button" class="theme-opt" data-theme="blush" onclick="pickThemeBg('blush')">
+                    <span class="theme-dot" style="background:#fce7f3"></span><span>Rosa</span>
+                  </button>
+                  <button type="button" class="theme-opt" data-theme="dark" onclick="pickThemeBg('dark')">
+                    <span class="theme-dot" style="background:#0f172a"></span><span>Oscuro</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:12px">
+                <label>Color de acento (cintillo, filtros y gran mayoreo)</label>
+                <div class="accent-row" id="set-accent-row">
+                  <button type="button" class="accent-swatch active" data-accent="#1d4ed8" style="background:#1d4ed8" onclick="pickThemeAccent('#1d4ed8')" aria-label="Azul"></button>
+                  <button type="button" class="accent-swatch" data-accent="#111827" style="background:#111827" onclick="pickThemeAccent('#111827')" aria-label="Negro"></button>
+                  <button type="button" class="accent-swatch" data-accent="#b91c1c" style="background:#b91c1c" onclick="pickThemeAccent('#b91c1c')" aria-label="Rojo"></button>
+                  <button type="button" class="accent-swatch" data-accent="#db2777" style="background:#db2777" onclick="pickThemeAccent('#db2777')" aria-label="Rosa"></button>
+                  <button type="button" class="accent-swatch" data-accent="#15803d" style="background:#15803d" onclick="pickThemeAccent('#15803d')" aria-label="Verde"></button>
+                  <button type="button" class="accent-swatch" data-accent="#7c3aed" style="background:#7c3aed" onclick="pickThemeAccent('#7c3aed')" aria-label="Morado"></button>
+                </div>
+              </div>
+
+              <button type="button" id="btn-save-appearance" class="btn btn-dark btn-block" onclick="saveAppearanceSettings()">Guardar apariencia y aviso</button>
             </div>
 
             <div class="set-card">
@@ -2204,6 +2591,16 @@
           </div>
 
           <div class="form-group">
+            <label>Etiqueta especial (opcional)</label>
+            <select id="up-badge" class="select">
+              <option value="">Ninguna (usa NUEVO automático)</option>
+              <option value="OFERTA">OFERTA</option>
+              <option value="ÚLTIMAS PIEZAS">ÚLTIMAS PIEZAS</option>
+              <option value="TOP">TOP</option>
+            </select>
+          </div>
+
+          <div class="form-group">
             <label>Descripción (opcional)</label>
             <textarea id="up-desc" class="textarea" rows="2" placeholder="Colores, medidas, piezas por paquete..."></textarea>
           </div>
@@ -2246,6 +2643,16 @@
             <option value="active">Activo (visible al público y en Vender)</option>
             <option value="out_of_stock">Agotado (oculto del público)</option>
             <option value="paused">Pausado (oculto del público)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Etiqueta especial</label>
+          <select id="ed-badge" class="select">
+            <option value="">Ninguna (usa NUEVO automático)</option>
+            <option value="OFERTA">OFERTA</option>
+            <option value="ÚLTIMAS PIEZAS">ÚLTIMAS PIEZAS</option>
+            <option value="TOP">TOP</option>
           </select>
         </div>
 
@@ -2416,6 +2823,36 @@
     </div>
   </div>
 
+  <!-- ================= ADMIN MODAL: CÓDIGO QR ================= -->
+  <div id="qr-modal" class="backdrop center hidden" onclick="closeQrModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3>Código QR de tu catálogo</h3>
+      <p>Imprímelo para tu mostrador, bolsas o tarjetas. Lleva directo a tu catálogo público.</p>
+      <div class="qr-preview-box">
+        <canvas id="qr-canvas"></canvas>
+        <div id="qr-store-label" style="font-size:0.86rem;font-weight:700;margin-top:8px"></div>
+        <div id="qr-url-label" style="font-size:0.7rem;color:var(--muted);word-break:break-all;text-align:center"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-outline" style="flex:1" onclick="closeQrModal()">Cerrar</button>
+        <button type="button" class="btn btn-dark" style="flex:1" onclick="downloadQrPNG()">Descargar PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN MODAL: ACCIÓN EN LOTE ================= -->
+  <div id="bulk-action-modal" class="backdrop center hidden" onclick="closeBulkModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="bulk-modal-title">Acción en lote</h3>
+      <p id="bulk-modal-sub">Se aplicará a los productos seleccionados.</p>
+      <div id="bulk-modal-body"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button type="button" class="btn btn-outline" style="flex:1" onclick="closeBulkModal()">Cancelar</button>
+        <button type="button" class="btn btn-dark" style="flex:1" id="bulk-apply-btn" onclick="applyBulkAction()">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ================= CONFIGURACIÓN SUPABASE =================
     const SUPABASE_URL = 'https://hlubomuvbhhcifulkfhm.supabase.co';
@@ -2456,6 +2893,10 @@
       price_rule_text: '',
       cover_url: '',
       logo_url: '',
+      banner_enabled: false,
+      banner_text: '',
+      theme_bg: 'classic',
+      theme_accent: '#1d4ed8',
       whatsapp: '527774381053',
       facebook: 'https://www.facebook.com/share/1HvaTTqJbP/?mibextid=wwXIfr',
       receipt_phone: '+52 777 438 1053'
@@ -2487,6 +2928,11 @@
     let pendingEditBlob = null;
     let pendingConfirmFn = null;
     let lastCorteCashExpected = 0;
+    let bulkMode = false;
+    let selectedProductIds = new Set();
+    let activeBulkType = null;
+    let draftThemeBg = 'classic';
+    let draftThemeAccent = '#1d4ed8';
 
     // ================= UTILIDADES =================
     function showToast(msg) {
@@ -2766,6 +3212,33 @@
         coverWrap.classList.add('hidden');
       }
       applyLogos();
+      applyThemeAndBanner();
+    }
+
+    function applyThemeAndBanner() {
+      const pubView = document.getElementById('public-view');
+      const themeBg = settings.theme_bg || 'classic';
+      const accent = settings.theme_accent || '#1d4ed8';
+      pubView.setAttribute('data-theme', themeBg);
+      pubView.style.setProperty('--pub-accent', accent);
+
+      const bannerEl = document.getElementById('pub-announcement');
+      const bText = (settings.banner_text || '').trim();
+      if (settings.banner_enabled && bText) {
+        bannerEl.textContent = bText;
+        bannerEl.classList.remove('hidden');
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+    }
+
+    function getPublicBadgeHtml(p) {
+      const b = (p && p.badge ? String(p.badge).trim() : '');
+      if (b === 'OFERTA') return '<span class="badge-special badge-oferta">OFERTA</span>';
+      if (b === 'ÚLTIMAS PIEZAS') return '<span class="badge-special badge-ultimas">ÚLTIMAS PIEZAS</span>';
+      if (b === 'TOP') return '<span class="badge-special badge-top">TOP</span>';
+      if (b) return `<span class="badge-special badge-oferta">${escapeHtml(b)}</span>`;
+      return isNewProduct(p.created_at) ? '<span class="badge-new">NUEVO</span>' : '';
     }
 
     // ================= CATÁLOGO PÚBLICO (SOLO ACTIVOS, SIN #) =================
@@ -2844,7 +3317,7 @@
           <div class="pub-card ${qty > 0 ? 'in-cart' : ''}" onclick="openLightbox(${idx})">
             <div class="pub-thumb">
               <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
-              ${isNewProduct(p.created_at) ? '<span class="badge-new">NUEVO</span>' : ''}
+              ${getPublicBadgeHtml(p)}
               <button type="button" class="pub-add-btn ${qty > 0 ? 'selected' : ''}" onclick="event.stopPropagation(); incrementPubCart(${p.id})" aria-label="Agregar al pedido">
                 ${qty > 0 ? qty : '+'}
               </button>
@@ -3018,7 +3491,7 @@
       const img = document.getElementById('lb-img');
       img.classList.remove('zoomed');
       document.getElementById('lb-stage').classList.remove('is-zoomed');
-      document.getElementById('lb-counter').textContent = `${p.category}`;
+      document.getElementById('lb-counter').textContent = p.badge ? `${p.category} · ${p.badge}` : `${p.category}`;
       img.src = p.image_url;
       document.getElementById('lb-title').textContent = p.name;
       document.getElementById('lb-desc').textContent = p.description || '';
@@ -3109,6 +3582,9 @@
       document.getElementById('btn-pos-pub').classList.toggle('hidden', tab !== 'vender');
       document.getElementById('btn-rc-corte').classList.toggle('hidden', tab !== 'recibos');
       document.getElementById('btn-rc-csv').classList.toggle('hidden', tab !== 'recibos');
+      document.getElementById('btn-prod-bulk').classList.toggle('hidden', tab !== 'productos');
+      document.getElementById('btn-prod-csv').classList.toggle('hidden', tab !== 'productos');
+      if (tab !== 'productos' && bulkMode) toggleBulkMode(false);
       updateCheckoutBar();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -3809,22 +4285,28 @@
         const st = getProdStatus(p);
         const dotClass = st === 'active' ? 'dot-active' : (st === 'out_of_stock' ? 'dot-out' : 'dot-paused');
         const statusBadge = st === 'out_of_stock' ? '<span class="tiny-tag agotado">Agotado</span>' : (st === 'paused' ? '<span class="tiny-tag pausado">Pausado</span>' : '');
+        const specBadge = p.badge ? `<span class="tiny-tag badge-tag">${escapeHtml(p.badge)}</span>` : '';
+        const checked = selectedProductIds.has(p.id);
+        const rowClick = bulkMode ? `toggleSelectProduct(${p.id})` : `openEditSheet(${p.id})`;
         return `
           <div class="prod-row">
-            <div class="prod-row-main ${st !== 'active' ? 'dim' : ''}" onclick="openEditSheet(${p.id})">
+            ${bulkMode ? `<div class="bulk-check ${checked ? 'checked' : ''}" onclick="toggleSelectProduct(${p.id})">${checked ? '✓' : ''}</div>` : ''}
+            <div class="prod-row-main ${st !== 'active' ? 'dim' : ''}" onclick="${rowClick}">
               <img src="${escapeHtml(p.image_url)}" alt="" loading="lazy" />
               <div class="prod-row-info">
                 <div class="prod-row-title">
                   <span class="status-dot ${dotClass}"></span>
                   <span style="overflow:hidden;text-overflow:ellipsis">${escapeHtml(p.name)}</span>
+                  ${specBadge}
                   ${adminStatusTab === 'all' ? statusBadge : ''}
                 </div>
                 <div class="prod-row-sub">#${p.id} · ${escapeHtml(p.category)} · May. ${fmtPriceShort(p.price_mayoreo)} · Gran ${fmtPriceShort(p.price_gran_mayoreo)}</div>
               </div>
             </div>
-            <button type="button" class="more-btn" onclick="openActionSheet(${p.id})" aria-label="Opciones">⋯</button>
+            ${bulkMode ? '' : `<button type="button" class="more-btn" onclick="openActionSheet(${p.id})" aria-label="Opciones">⋯</button>`}
           </div>`;
       }).join('') + `</div>`;
+      updateBulkBar();
     }
 
     function openActionSheet(id) {
@@ -3843,6 +4325,184 @@
     }
     function closeActionSheet() { document.getElementById('action-sheet-wrap').classList.add('hidden'); }
 
+    // ================= ACCIONES EN LOTE Y RESPALDO CSV DE PRODUCTOS =================
+    function getVisibleAdminProducts() {
+      const q = (document.getElementById('admin-prod-search').value || '').trim().toLowerCase();
+      return products.filter(p => {
+        const st = getProdStatus(p);
+        const matchSt = adminStatusTab === 'all' || st === adminStatusTab;
+        const matchCat = adminProdCategory === 'Todo' || p.category === adminProdCategory;
+        const matchQ = !q || (p.name || '').toLowerCase().includes(q) || String(p.id).includes(q);
+        return matchSt && matchCat && matchQ;
+      });
+    }
+
+    function toggleBulkMode(forceState) {
+      bulkMode = typeof forceState === 'boolean' ? forceState : !bulkMode;
+      selectedProductIds.clear();
+      const btn = document.getElementById('btn-prod-bulk');
+      if (btn) {
+        btn.textContent = bulkMode ? 'Listo' : 'Seleccionar';
+        btn.style.background = bulkMode ? 'var(--primary)' : '';
+        btn.style.color = bulkMode ? '#fff' : '';
+      }
+      const fab = document.getElementById('prod-fab-btn');
+      if (fab) fab.classList.toggle('hidden', bulkMode);
+      renderAdminProducts();
+      updateBulkBar();
+    }
+
+    function toggleSelectProduct(id) {
+      if (selectedProductIds.has(id)) selectedProductIds.delete(id);
+      else selectedProductIds.add(id);
+      renderAdminProducts();
+    }
+
+    function selectAllVisibleProducts() {
+      getVisibleAdminProducts().forEach(p => selectedProductIds.add(p.id));
+      renderAdminProducts();
+    }
+
+    function clearBulkSelection() {
+      selectedProductIds.clear();
+      renderAdminProducts();
+    }
+
+    function updateBulkBar() {
+      const wrap = document.getElementById('bulk-bar-wrap');
+      if (!wrap) return;
+      if (!bulkMode || activeAdminTab !== 'productos') {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      const n = selectedProductIds.size;
+      document.getElementById('bulk-count-lbl').textContent = n === 1 ? '1 seleccionado' : `${n} seleccionados`;
+    }
+
+    function openBulkModal(type) {
+      if (selectedProductIds.size === 0) { showToast('Selecciona al menos un producto'); return; }
+      activeBulkType = type;
+      const n = selectedProductIds.size;
+      const titleEl = document.getElementById('bulk-modal-title');
+      const subEl = document.getElementById('bulk-modal-sub');
+      const bodyEl = document.getElementById('bulk-modal-body');
+      subEl.textContent = `Se aplicará a ${n} ${n === 1 ? 'producto seleccionado' : 'productos seleccionados'}.`;
+
+      if (type === 'status') {
+        titleEl.textContent = 'Cambiar estado en lote';
+        bodyEl.innerHTML = `
+          <div class="form-group">
+            <label>Nuevo estado</label>
+            <select id="bulk-val-status" class="select">
+              <option value="active">Activo (visible al público)</option>
+              <option value="out_of_stock">Agotado (oculto del público)</option>
+              <option value="paused">Pausado (oculto del público)</option>
+            </select>
+          </div>`;
+      } else if (type === 'category') {
+        titleEl.textContent = 'Cambiar categoría en lote';
+        bodyEl.innerHTML = `
+          <div class="form-group">
+            <label>Nueva categoría</label>
+            <select id="bulk-val-cat" class="select">
+              ${categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+          </div>`;
+      } else if (type === 'badge') {
+        titleEl.textContent = 'Etiqueta especial en lote';
+        bodyEl.innerHTML = `
+          <div class="form-group">
+            <label>Etiqueta</label>
+            <select id="bulk-val-badge" class="select">
+              <option value="">Quitar etiqueta especial</option>
+              <option value="OFERTA">OFERTA</option>
+              <option value="ÚLTIMAS PIEZAS">ÚLTIMAS PIEZAS</option>
+              <option value="TOP">TOP</option>
+            </select>
+          </div>`;
+      } else if (type === 'prices') {
+        titleEl.textContent = 'Actualizar precios en lote';
+        bodyEl.innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mayoreo ($)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="bulk-val-may" class="input" placeholder="Dejar vacío para no cambiar" />
+            </div>
+            <div class="form-group">
+              <label>Gran Mayoreo ($)</label>
+              <input type="number" step="0.01" inputmode="decimal" id="bulk-val-gran" class="input" placeholder="Dejar vacío para no cambiar" />
+            </div>
+          </div>`;
+      }
+      document.getElementById('bulk-action-modal').classList.remove('hidden');
+    }
+
+    function closeBulkModal() {
+      activeBulkType = null;
+      document.getElementById('bulk-action-modal').classList.add('hidden');
+    }
+
+    async function applyBulkAction() {
+      const ids = Array.from(selectedProductIds);
+      if (ids.length === 0 || !activeBulkType) return;
+      const updates = {};
+      if (activeBulkType === 'status') {
+        updates.status = document.getElementById('bulk-val-status').value;
+      } else if (activeBulkType === 'category') {
+        updates.category = document.getElementById('bulk-val-cat').value;
+      } else if (activeBulkType === 'badge') {
+        updates.badge = document.getElementById('bulk-val-badge').value;
+      } else if (activeBulkType === 'prices') {
+        const mayRaw = document.getElementById('bulk-val-may').value.trim();
+        const granRaw = document.getElementById('bulk-val-gran').value.trim();
+        if (mayRaw !== '' && !isNaN(parseFloat(mayRaw))) updates.price_mayoreo = parseFloat(mayRaw);
+        if (granRaw !== '' && !isNaN(parseFloat(granRaw))) updates.price_gran_mayoreo = parseFloat(granRaw);
+        if (Object.keys(updates).length === 0) { showToast('Escribe al menos un precio'); return; }
+      }
+
+      const btn = document.getElementById('bulk-apply-btn');
+      btn.disabled = true; btn.textContent = 'Aplicando...';
+      const { error } = await sb.from('products').update(updates).in('id', ids);
+      btn.disabled = false; btn.textContent = 'Aplicar';
+
+      if (error) {
+        if (isMissingColError(error)) {
+          showToast('Ejecuta el SQL en Supabase para habilitar etiquetas especiales');
+        } else {
+          showToast('Error al aplicar cambios en lote');
+        }
+        return;
+      }
+      closeBulkModal();
+      toggleBulkMode(false);
+      showToast(`Actualizados ${ids.length} producto(s)`);
+      await loadPublicData();
+    }
+
+    function exportProductsCSV() {
+      const list = getVisibleAdminProducts();
+      if (list.length === 0) { showToast('No hay productos para exportar'); return; }
+      const rows = [['ID', 'Nombre', 'Categoria', 'Precio_Mayoreo', 'Precio_Gran_Mayoreo', 'Estado', 'Etiqueta', 'Descripcion', 'Imagen_URL']];
+      const stLabels = { active: 'Activo', out_of_stock: 'Agotado', paused: 'Pausado' };
+      list.forEach(p => {
+        const st = getProdStatus(p);
+        rows.push([
+          p.id,
+          p.name || '',
+          p.category || '',
+          Number(p.price_mayoreo || 0).toFixed(2),
+          Number(p.price_gran_mayoreo || 0).toFixed(2),
+          stLabels[st] || st,
+          p.badge || '',
+          p.description || '',
+          p.image_url || ''
+        ]);
+      });
+      downloadCSV(`productos_proveedor10_${formatDateOnly(new Date().toISOString())}.csv`, rows);
+      showToast(`CSV exportado (${list.length} productos)`);
+    }
+
     // Sheet Subir productos
     function openUploadSheet() {
       document.getElementById('upload-form').reset();
@@ -3852,6 +4512,7 @@
       document.getElementById('up-new-cat-row').classList.add('hidden');
       document.getElementById('up-drop-text').textContent = 'Toca para elegir una o varias fotos';
       document.getElementById('up-status').value = 'active';
+      document.getElementById('up-badge').value = '';
       compressedQueue = [];
       populateCategorySelect('up-category');
       document.getElementById('upload-sheet').classList.remove('hidden');
@@ -3898,6 +4559,7 @@
       const pMay = parseFloat(document.getElementById('up-p-may').value) || 0;
       const pGran = parseFloat(document.getElementById('up-p-gran').value) || 0;
       const status = document.getElementById('up-status').value || 'active';
+      const badge = document.getElementById('up-badge').value || '';
       let uploadedCount = 0, missingStatusCol = false;
       for (let i = 0; i < compressedQueue.length; i++) {
         btn.textContent = `Subiendo ${i + 1} de ${compressedQueue.length}...`;
@@ -3908,7 +4570,7 @@
         const { data: urlData } = sb.storage.from('catalogo').getPublicUrl(path);
         const prodName = baseName ? (compressedQueue.length > 1 ? `${baseName} ${i + 1}` : baseName) : (item.name.replace(/\.[^.]+$/, '') || 'Producto');
         const baseRow = { name: prodName, description: desc, price_mayoreo: pMay, price_gran_mayoreo: pGran, category: cat, image_url: urlData.publicUrl };
-        let { error: dbErr } = await sb.from('products').insert({ ...baseRow, status });
+        let { error: dbErr } = await sb.from('products').insert({ ...baseRow, status, badge });
         if (dbErr && isMissingColError(dbErr)) {
           missingStatusCol = true;
           const retry = await sb.from('products').insert(baseRow);
@@ -3929,6 +4591,7 @@
       document.getElementById('ed-id').value = p.id;
       document.getElementById('ed-id-label').textContent = p.id;
       document.getElementById('ed-status').value = getProdStatus(p);
+      document.getElementById('ed-badge').value = p.badge || '';
       document.getElementById('ed-name').value = p.name;
       document.getElementById('ed-desc').value = p.description || '';
       document.getElementById('ed-p-may').value = p.price_mayoreo;
@@ -3966,6 +4629,7 @@
         price_gran_mayoreo: parseFloat(document.getElementById('ed-p-gran').value) || 0
       };
       const newStatus = document.getElementById('ed-status').value || 'active';
+      const newBadge = document.getElementById('ed-badge').value || '';
       if (pendingEditBlob) {
         const path = `productos/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.jpg`;
         const { error: upErr } = await sb.storage.from('catalogo').upload(path, pendingEditBlob, { contentType: 'image/jpeg' });
@@ -3980,7 +4644,7 @@
         }
       }
       let missingStatus = false;
-      let { error } = await sb.from('products').update({ ...baseUpdates, status: newStatus }).eq('id', id);
+      let { error } = await sb.from('products').update({ ...baseUpdates, status: newStatus, badge: newBadge }).eq('id', id);
       if (error && isMissingColError(error)) {
         missingStatus = true;
         const retry = await sb.from('products').update(baseUpdates).eq('id', id);
@@ -4030,6 +4694,10 @@
       document.getElementById('set-facebook').value = settings.facebook || '';
       document.getElementById('set-receipt-phone').value = settings.receipt_phone || '';
       document.getElementById('set-id-name').textContent = settings.store_name || 'Proveedor para dar a 10';
+      document.getElementById('set-banner-enabled').checked = !!settings.banner_enabled;
+      document.getElementById('set-banner-text').value = settings.banner_text || '';
+      pickThemeBg(settings.theme_bg || 'classic', true);
+      pickThemeAccent(settings.theme_accent || '#1d4ed8', true);
 
       const preview = document.getElementById('admin-cover-preview');
       const removeBtn = document.getElementById('btn-remove-cover');
@@ -4165,6 +4833,132 @@
       ta.value = url; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); showToast('Enlace público copiado'); } catch { showToast('Enlace: ' + url); }
       document.body.removeChild(ta);
+    }
+
+    function pickThemeBg(theme, silent) {
+      draftThemeBg = theme || 'classic';
+      document.querySelectorAll('#set-theme-grid .theme-opt').forEach(b => {
+        b.classList.toggle('active', b.dataset.theme === draftThemeBg);
+      });
+      if (!silent) {
+        document.getElementById('public-view').setAttribute('data-theme', draftThemeBg);
+      }
+    }
+
+    function pickThemeAccent(accent, silent) {
+      draftThemeAccent = accent || '#1d4ed8';
+      document.querySelectorAll('#set-accent-row .accent-swatch').forEach(b => {
+        b.classList.toggle('active', b.dataset.accent === draftThemeAccent);
+      });
+      if (!silent) {
+        document.getElementById('public-view').style.setProperty('--pub-accent', draftThemeAccent);
+      }
+    }
+
+    async function saveAppearanceSettings() {
+      const btn = document.getElementById('btn-save-appearance');
+      btn.disabled = true; btn.textContent = 'Guardando...';
+      const payload = {
+        banner_enabled: document.getElementById('set-banner-enabled').checked,
+        banner_text: document.getElementById('set-banner-text').value.trim(),
+        theme_bg: draftThemeBg,
+        theme_accent: draftThemeAccent,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from('store_settings').update(payload).eq('id', 1);
+      btn.disabled = false; btn.textContent = 'Guardar apariencia y aviso';
+      if (error) {
+        if (isMissingColError(error)) {
+          showToast('Ejecuta el SQL en Supabase para guardar fondo y cintillo');
+        } else {
+          showToast('Error al guardar la apariencia');
+        }
+        return;
+      }
+      showToast('Apariencia y cintillo guardados');
+      await loadPublicData();
+    }
+
+    function getPublicStoreUrl() {
+      return window.location.origin + window.location.pathname.replace(/\/admin$/, '');
+    }
+
+    function openQrModal() {
+      const url = getPublicStoreUrl();
+      document.getElementById('qr-store-label').textContent = settings.store_name || 'Proveedor para dar a 10';
+      document.getElementById('qr-url-label').textContent = url;
+      const canvas = document.getElementById('qr-canvas');
+      if (window.QRious) {
+        new QRious({
+          element: canvas,
+          value: url,
+          size: 220,
+          level: 'H',
+          background: '#ffffff',
+          foreground: '#111827'
+        });
+      }
+      document.getElementById('qr-modal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    function downloadQrPNG() {
+      const url = getPublicStoreUrl();
+      const card = document.createElement('canvas');
+      card.width = 720;
+      card.height = 880;
+      const ctx = card.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, card.width, card.height);
+
+      // Marco sutil
+      ctx.strokeStyle = '#e5e7eb';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, card.width - 48, card.height - 48);
+
+      // Título
+      ctx.fillStyle = '#111827';
+      ctx.font = 'bold 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(settings.store_name || 'Proveedor para dar a 10', card.width / 2, 100);
+
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Escanea para ver nuestro catálogo digital', card.width / 2, 142);
+
+      // QR alta resolución
+      const qrTemp = document.createElement('canvas');
+      if (window.QRious) {
+        new QRious({
+          element: qrTemp,
+          value: url,
+          size: 500,
+          level: 'H',
+          background: '#ffffff',
+          foreground: '#111827'
+        });
+        ctx.drawImage(qrTemp, (card.width - 500) / 2, 185, 500, 500);
+      }
+
+      // Enlace al pie
+      ctx.fillStyle = '#374151';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(url.replace(/^https?:\/\//, ''), card.width / 2, 748);
+
+      if (settings.receipt_phone) {
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('WhatsApp: ' + settings.receipt_phone, card.width / 2, 792);
+      }
+
+      const link = document.createElement('a');
+      link.download = 'QR_Catalogo_Proveedor10.png';
+      link.href = card.toDataURL('image/png');
+      link.click();
+      showToast('Código QR descargado');
     }
 
     document.getElementById('settings-form').addEventListener('submit', async (e) => {
