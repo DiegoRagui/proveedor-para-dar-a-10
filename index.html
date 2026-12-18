@@ -508,36 +508,132 @@
       cursor: pointer;
     }
 
-    /* ================= LIGHTBOX PÚBLICO ================= */
+    /* ================= HOJA DE PRODUCTO MODERNA (LIGHTBOX) ================= */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.96);
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 350;
       display: flex;
-      flex-direction: column;
-      padding-top: var(--safe-top);
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: calc(16px + var(--safe-top));
+      animation: fadeOverlay 0.18s ease-out;
     }
-    .lb-top {
+    @media (min-width: 600px) {
+      .lightbox {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes sheetSlideUp {
+      from { transform: translateY(28px); opacity: 0.92; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .pd-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92dvh;
+      background: var(--pub-surface, #ffffff);
+      color: var(--pub-text, #111827);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 36px rgba(0, 0, 0, 0.24);
+      animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 600px) {
+      .pd-sheet {
+        border-radius: 20px;
+        max-height: 88dvh;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      }
+    }
+    .pd-handle-bar {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 2px;
+      background: var(--pub-surface, #ffffff);
+      flex-shrink: 0;
+    }
+    .pd-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--pub-border, #d1d5db);
+    }
+    .pd-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      color: #fff;
+      gap: 8px;
+      padding: 6px 14px 10px;
+      background: var(--pub-surface, #ffffff);
+      border-bottom: 1px solid var(--pub-border, #e5e7eb);
+      flex-shrink: 0;
     }
-    .lb-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: none;
+    .pd-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--pub-muted, #6b7280);
+      background: var(--pub-subtle, #eff1f4);
+      padding: 5px 11px;
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      max-width: 62%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pd-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pd-icon-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--pub-border, #e5e7eb);
+      background: var(--pub-subtle, #eff1f4);
+      color: var(--pub-text, #111827);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       cursor: pointer;
     }
-    .lb-stage {
+    .pd-icon-btn:active { transform: scale(0.95); }
+    .pd-icon-btn.close-x {
+      width: 32px;
+      padding: 0;
+      font-size: 1rem;
+    }
+    .pd-scroll {
       flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--pub-surface, #ffffff);
+    }
+    .lb-stage {
       position: relative;
+      width: 100%;
+      height: 44dvh;
+      min-height: 240px;
+      max-height: 380px;
+      background: var(--pub-subtle, #f3f4f6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -549,6 +645,8 @@
       overflow: auto;
       align-items: flex-start;
       justify-content: flex-start;
+      height: 54dvh;
+      max-height: 460px;
     }
     .lb-stage img {
       max-width: 100%;
@@ -556,7 +654,7 @@
       object-fit: contain;
       display: block;
       margin: auto;
-      border-radius: 8px;
+      border-radius: 10px;
       transition: width 0.2s ease;
     }
     .lb-stage img.zoomed {
@@ -564,56 +662,129 @@
       max-height: none;
       width: 200%;
       height: auto;
+      border-radius: 0;
     }
     .lb-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: none;
-      font-size: 1.4rem;
+      background: var(--pub-surface, #ffffff);
+      color: var(--pub-text, #111827);
+      border: 1px solid var(--pub-border, #e5e7eb);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+      font-size: 1.3rem;
+      line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 2;
+      opacity: 0.92;
     }
+    .lb-nav:active { transform: translateY(-50%) scale(0.92); }
     .lb-prev { left: 10px; }
     .lb-next { right: 10px; }
-    .lb-bottom {
-      background: #111827;
-      color: #fff;
-      padding: 14px 16px calc(18px + var(--safe-bottom));
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    .pd-body {
+      padding: 16px 16px 18px;
     }
-    .lb-title { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
-    .lb-desc { font-size: 0.82rem; color: #d1d5db; margin-bottom: 10px; }
-    .lb-prices { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-    .price-chip { background: rgba(255, 255, 255, 0.1); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; }
-    .lb-rule { font-size: 0.74rem; color: #93c5fd; margin-bottom: 10px; }
-    .lb-actions { display: flex; align-items: center; gap: 8px; }
+    .lb-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pub-text, #111827);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+    .lb-desc {
+      font-size: 0.85rem;
+      color: var(--pub-muted, #6b7280);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .pd-price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pd-price-card {
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--pub-border, #e5e7eb);
+      background: var(--pub-subtle, #f3f4f6);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pd-price-card .p-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--pub-muted, #6b7280);
+    }
+    .pd-price-card .p-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--pub-text, #111827);
+      letter-spacing: -0.02em;
+    }
+    .pd-price-card.gran {
+      background: var(--pub-accent-soft, #eff6ff);
+      border-color: var(--pub-accent-border, #bfdbfe);
+    }
+    .pd-price-card.gran .p-lbl {
+      color: var(--pub-accent-text, #1e3a8a);
+    }
+    .pd-price-card.gran .p-val {
+      color: var(--pub-accent-val, var(--pub-accent, #1d4ed8));
+    }
+    .lb-rule {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: var(--pub-muted, #4b5563);
+      background: var(--pub-subtle, #f3f4f6);
+      border: 1px solid var(--pub-border, #e5e7eb);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .pd-footer {
+      background: var(--pub-surface, #ffffff);
+      border-top: 1px solid var(--pub-border, #e5e7eb);
+      padding: 12px 16px calc(14px + var(--safe-bottom));
+      flex-shrink: 0;
+    }
+    .lb-actions { display: flex; align-items: center; gap: 10px; }
     .lb-stepper {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      height: 42px;
+      background: var(--pub-subtle, #eff1f4);
+      border: 1px solid var(--pub-border, #e5e7eb);
+      border-radius: 11px;
+      height: 44px;
       flex-shrink: 0;
     }
     .lb-step-btn {
       width: 38px;
-      height: 42px;
+      height: 44px;
       border: none;
       background: transparent;
-      color: #fff;
-      font-size: 1.2rem;
+      color: var(--pub-text, #111827);
+      font-size: 1.25rem;
+      font-weight: 600;
       cursor: pointer;
     }
-    .lb-step-val { min-width: 30px; text-align: center; font-size: 0.92rem; font-weight: 700; }
+    .lb-step-val {
+      min-width: 30px;
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--pub-text, #111827);
+    }
 
     /* ================= FULLSCREEN SHEETS ================= */
     .sheet-screen {
@@ -1544,7 +1715,7 @@
 
     
     /* ================= CINTILLO, TEMAS PÚBLICOS Y ETIQUETAS ================= */
-    #public-view {
+    #public-view, #lightbox, #pub-cart-sheet {
       --pub-bg: #ffffff;
       --pub-surface: #ffffff;
       --pub-subtle: #eff1f4;
@@ -1552,13 +1723,12 @@
       --pub-muted: #6b7280;
       --pub-border: #e5e7eb;
       --pub-accent: #1d4ed8;
+      --pub-accent-val: var(--pub-accent);
       --pub-accent-soft: #eff6ff;
       --pub-accent-border: #bfdbfe;
       --pub-accent-text: #1e3a8a;
-      background: var(--pub-bg);
-      color: var(--pub-text);
     }
-    #public-view[data-theme="warm"] {
+    #public-view[data-theme="warm"], #lightbox[data-theme="warm"], #pub-cart-sheet[data-theme="warm"] {
       --pub-bg: #fdfbf7;
       --pub-surface: #fdfbf7;
       --pub-subtle: #f3ede2;
@@ -1566,15 +1736,15 @@
       --pub-muted: #78716c;
       --pub-border: #e7dfd1;
     }
-    #public-view[data-theme="soft-gray"] {
+    #public-view[data-theme="soft-gray"], #lightbox[data-theme="soft-gray"], #pub-cart-sheet[data-theme="soft-gray"] {
       --pub-bg: #f3f4f6;
-      --pub-surface: #f9fafb;
+      --pub-surface: #ffffff;
       --pub-subtle: #e5e7eb;
       --pub-text: #111827;
       --pub-muted: #6b7280;
       --pub-border: #e5e7eb;
     }
-    #public-view[data-theme="blush"] {
+    #public-view[data-theme="blush"], #lightbox[data-theme="blush"], #pub-cart-sheet[data-theme="blush"] {
       --pub-bg: #fff5f7;
       --pub-surface: #fff5f7;
       --pub-subtle: #fce7f3;
@@ -1582,23 +1752,32 @@
       --pub-muted: #6b7280;
       --pub-border: #fbcfe8;
     }
-    #public-view[data-theme="dark"] {
+    #public-view[data-theme="dark"], #lightbox[data-theme="dark"], #pub-cart-sheet[data-theme="dark"] {
       --pub-bg: #0f172a;
       --pub-surface: #111827;
       --pub-subtle: #1e293b;
       --pub-text: #f8fafc;
       --pub-muted: #94a3b8;
-      --pub-border: #1e293b;
+      --pub-border: #273549;
+      --pub-accent-val: #93c5fd;
       --pub-accent-soft: rgba(59, 130, 246, 0.16);
-      --pub-accent-border: rgba(96, 165, 250, 0.35);
+      --pub-accent-border: rgba(96, 165, 250, 0.38);
       --pub-accent-text: #bfdbfe;
     }
+
+    #public-view {
+      background: var(--pub-bg);
+      color: var(--pub-text);
+    }
+    /* Encabezados sólidos en vista pública (sin transparencia que deje ver texto atrás) */
     #public-view .pub-header,
     #public-view .pub-welcome,
     #public-view .pub-filters,
     #public-view .pub-grid {
       background: var(--pub-bg);
       border-color: var(--pub-border);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
     #public-view .pub-brand,
     #public-view .pub-welcome h1,
@@ -1612,7 +1791,7 @@
       color: var(--pub-muted);
     }
     #public-view .pub-price-row.gran .val {
-      color: var(--pub-accent);
+      color: var(--pub-accent-val);
     }
     #public-view .search-input {
       background: var(--pub-subtle);
@@ -1639,7 +1818,8 @@
       background: var(--pub-accent);
       border-color: var(--pub-accent);
     }
-    #public-view .price-rule-strip {
+    #public-view .price-rule-strip,
+    #pub-cart-sheet .price-rule-strip {
       background: var(--pub-accent-soft);
       border-color: var(--pub-accent-border);
       color: var(--pub-accent-text);
@@ -1647,17 +1827,66 @@
     #public-view[data-theme="dark"] .pub-thumb {
       background: #1e293b;
     }
-    #public-view[data-theme="dark"] .pub-header {
-      background: rgba(15, 23, 42, 0.96);
-    }
-    #public-view[data-theme="dark"] .pub-filters {
-      background: rgba(15, 23, 42, 0.96);
-    }
     #public-view[data-theme="dark"] .pub-add-btn {
       background: rgba(15, 23, 42, 0.92);
       color: #f8fafc;
       border-color: rgba(255, 255, 255, 0.16);
     }
+
+    /* Botón modo oscuro para clientes */
+    .pub-dark-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--pub-border);
+      background: var(--pub-subtle);
+      color: var(--pub-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+      flex-shrink: 0;
+    }
+    .pub-dark-btn:active { transform: scale(0.92); }
+    .pub-dark-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* Adaptación de Hoja Mi Pedido (pub-cart-sheet) a tema / modo oscuro */
+    #pub-cart-sheet {
+      background: var(--pub-bg);
+      color: var(--pub-text);
+    }
+    #pub-cart-sheet .sheet-header,
+    #pub-cart-sheet .sheet-footer,
+    #pub-cart-sheet .cart-row,
+    #pub-cart-sheet .pub-cart-box {
+      background: var(--pub-surface) !important;
+      border-color: var(--pub-border) !important;
+      color: var(--pub-text);
+    }
+    #pub-cart-sheet .sheet-title,
+    #pub-cart-sheet .btn-ghost:not(.btn-danger-ghost),
+    #pub-cart-sheet .pub-cart-sub-col strong,
+    #pub-cart-sheet strong {
+      color: var(--pub-text);
+    }
+    #pub-cart-sheet .pub-cart-sub-col .gran-val,
+    #pub-cart-sheet #pub-cart-gran-total {
+      color: var(--pub-accent-val) !important;
+    }
+    #pub-cart-sheet .form-group label,
+    #pub-cart-sheet .form-hint,
+    #pub-cart-sheet .pub-cart-muted {
+      color: var(--pub-muted) !important;
+    }
+    #pub-cart-sheet .input,
+    #pub-cart-sheet .stepper,
+    #pub-cart-sheet .step-input {
+      background: var(--pub-subtle);
+      color: var(--pub-text);
+      border-color: var(--pub-border);
+    }
+    #pub-cart-sheet .step-btn { color: var(--pub-text); }
 
     .pub-announcement {
       background: var(--pub-accent, #111827);
@@ -1885,6 +2114,9 @@
           <div class="pub-brand" id="pub-store-name">Proveedor para dar a 10</div>
         </div>
         <div class="pub-socials">
+          <button type="button" id="pub-dark-toggle" class="pub-dark-btn" onclick="toggleClientDarkMode()" aria-label="Cambiar modo oscuro" title="Modo oscuro">
+            <svg id="pub-dark-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
           <a id="pub-fb-link" href="https://www.facebook.com/share/1HvaTTqJbP/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-circle s-fb" aria-label="Facebook">
             <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg>
             <span class="social-label">Facebook</span>
@@ -1942,41 +2174,57 @@
     </div>
   </div>
 
-  <!-- Lightbox Público (sin #) -->
-  <div id="lightbox" class="lightbox hidden">
-    <div class="lb-top">
-      <span id="lb-counter" style="font-size:0.84rem;font-weight:600;color:#d1d5db"></span>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="lb-btn" id="lb-zoom-btn" onclick="toggleZoom()">Zoom 2x</button>
-        <button type="button" class="lb-btn" onclick="closeLightbox()">Cerrar</button>
-      </div>
-    </div>
-    <div class="lb-stage" id="lb-stage">
-      <button type="button" class="lb-nav lb-prev" onclick="navLightbox(-1)">‹</button>
-      <img id="lb-img" src="" alt="" onclick="toggleZoom()" />
-      <button type="button" class="lb-nav lb-next" onclick="navLightbox(1)">›</button>
-    </div>
-    <div class="lb-bottom">
-      <div class="lb-title" id="lb-title"></div>
-      <div class="lb-desc" id="lb-desc"></div>
-      <div class="lb-prices">
-        <div class="price-chip">Mayoreo: <strong id="lb-p-may">$0.00</strong></div>
-        <div class="price-chip">Gran Mayoreo: <strong id="lb-p-gran">$0.00</strong></div>
-      </div>
-      <div id="lb-rule" class="lb-rule hidden"></div>
-      <div class="lb-actions">
-        <div class="lb-stepper">
-          <button type="button" class="lb-step-btn" onclick="stepPubFromLightbox(-1)">−</button>
-          <span class="lb-step-val" id="lb-qty-val">0</span>
-          <button type="button" class="lb-step-btn" onclick="stepPubFromLightbox(1)">+</button>
+  <!-- Hoja de Producto Moderna (sin #) -->
+  <div id="lightbox" class="lightbox hidden" data-theme="classic" onclick="closeLightbox()">
+    <div class="pd-sheet" onclick="event.stopPropagation()">
+      <div class="pd-handle-bar"><span class="pd-handle"></span></div>
+      <div class="pd-topbar">
+        <span id="lb-counter" class="pd-cat-pill"></span>
+        <div class="pd-top-actions">
+          <button type="button" class="pd-icon-btn" id="lb-zoom-btn" onclick="toggleZoom()">🔍 2x</button>
+          <button type="button" class="pd-icon-btn close-x" onclick="closeLightbox()" aria-label="Cerrar">✕</button>
         </div>
-        <button type="button" class="btn btn-wa" id="lb-wa-btn" style="flex:1;height:42px;font-size:0.86rem" onclick="handleLightboxWA()">Preguntar por WhatsApp</button>
+      </div>
+
+      <div class="pd-scroll">
+        <div class="lb-stage" id="lb-stage">
+          <button type="button" class="lb-nav lb-prev" onclick="navLightbox(-1)" aria-label="Anterior">‹</button>
+          <img id="lb-img" src="" alt="" onclick="toggleZoom()" />
+          <button type="button" class="lb-nav lb-next" onclick="navLightbox(1)" aria-label="Siguiente">›</button>
+        </div>
+
+        <div class="pd-body">
+          <div class="lb-title" id="lb-title"></div>
+          <div class="lb-desc" id="lb-desc"></div>
+          <div class="pd-price-grid">
+            <div class="pd-price-card">
+              <span class="p-lbl">Mayoreo</span>
+              <span class="p-val" id="lb-p-may">$0.00</span>
+            </div>
+            <div class="pd-price-card gran">
+              <span class="p-lbl">Gran Mayoreo</span>
+              <span class="p-val" id="lb-p-gran">$0.00</span>
+            </div>
+          </div>
+          <div id="lb-rule" class="lb-rule hidden"></div>
+        </div>
+      </div>
+
+      <div class="pd-footer">
+        <div class="lb-actions">
+          <div class="lb-stepper">
+            <button type="button" class="lb-step-btn" onclick="stepPubFromLightbox(-1)" aria-label="Quitar">−</button>
+            <span class="lb-step-val" id="lb-qty-val">0</span>
+            <button type="button" class="lb-step-btn" onclick="stepPubFromLightbox(1)" aria-label="Agregar">+</button>
+          </div>
+          <button type="button" class="btn btn-wa" id="lb-wa-btn" style="flex:1;height:44px;font-size:0.88rem" onclick="handleLightboxWA()">Preguntar por WhatsApp</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Sheet: Carrito Público (Mi pedido) -->
-  <div id="pub-cart-sheet" class="sheet-screen hidden">
+  <div id="pub-cart-sheet" class="sheet-screen hidden" data-theme="classic">
     <div class="sheet-header">
       <div class="sheet-header-inner">
         <button type="button" class="btn btn-ghost" onclick="closePublicCartSheet()">‹ Catálogo</button>
@@ -1987,13 +2235,13 @@
     <div class="sheet-body">
       <div class="sheet-body-inner">
         <div id="pub-cart-items"></div>
-        <div style="background:var(--surface);padding:14px;margin-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div class="pub-cart-box" style="background:var(--surface);padding:14px;margin-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
           <div class="form-group" style="margin-bottom:0">
             <label>Tu nombre (opcional, se incluye en el mensaje)</label>
             <input type="text" id="pub-customer-name" class="input" placeholder="Ej. Ana García" oninput="savePublicCustomerName()" />
           </div>
         </div>
-        <div style="background:var(--surface);padding:14px;margin-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div class="pub-cart-box" style="background:var(--surface);padding:14px;margin-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
           <div id="pub-cart-rule" class="price-rule-strip hidden" style="display:block;width:100%;max-width:100%;margin:0 0 10px;text-align:left"></div>
           <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--muted);margin-bottom:6px">
             <span>Total de piezas</span>
@@ -2866,6 +3114,7 @@
 
     const PUB_CART_KEY = 'p10_pub_cart_v1';
     const PUB_NAME_KEY = 'p10_pub_name_v1';
+    const PUB_DARK_KEY = 'p10_pub_dark_v1';
 
     // Logotipo ilustrado vectorial de la cajita sonriente con corona y delantal
     const MASCOT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 120 120">
@@ -3220,12 +3469,57 @@
       applyThemeAndBanner();
     }
 
+    function getClientThemeOverride() {
+      try { return localStorage.getItem(PUB_DARK_KEY) || ''; } catch { return ''; }
+    }
+
+    function toggleClientDarkMode() {
+      const storeTheme = settings.theme_bg || 'classic';
+      const currentEffective = getClientThemeOverride() || storeTheme;
+      let nextOverride = '';
+      if (currentEffective === 'dark') {
+        nextOverride = storeTheme === 'dark' ? 'classic' : '';
+      } else {
+        nextOverride = 'dark';
+      }
+      try {
+        if (nextOverride) localStorage.setItem(PUB_DARK_KEY, nextOverride);
+        else localStorage.removeItem(PUB_DARK_KEY);
+      } catch {}
+      applyThemeAndBanner();
+      showToast(nextOverride === 'dark' ? 'Modo oscuro activado' : 'Modo claro activado');
+    }
+
     function applyThemeAndBanner() {
-      const pubView = document.getElementById('public-view');
-      const themeBg = settings.theme_bg || 'classic';
+      const storeTheme = settings.theme_bg || 'classic';
+      const clientOverride = getClientThemeOverride();
+      const effectiveTheme = clientOverride || storeTheme;
       const accent = settings.theme_accent || '#1d4ed8';
-      pubView.setAttribute('data-theme', themeBg);
-      pubView.style.setProperty('--pub-accent', accent);
+
+      ['public-view', 'lightbox', 'pub-cart-sheet'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute('data-theme', effectiveTheme);
+        el.style.setProperty('--pub-accent', accent);
+      });
+
+      const darkIcon = document.getElementById('pub-dark-icon');
+      const darkBtn = document.getElementById('pub-dark-toggle');
+      if (darkIcon && darkBtn) {
+        if (effectiveTheme === 'dark') {
+          darkIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+          darkBtn.title = 'Cambiar a modo claro';
+        } else {
+          darkIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+          darkBtn.title = 'Cambiar a modo oscuro';
+        }
+      }
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && !isAdminRoute()) {
+        const metaColors = { classic: '#ffffff', warm: '#fdfbf7', 'soft-gray': '#f3f4f6', blush: '#fff5f7', dark: '#0f172a' };
+        metaTheme.setAttribute('content', metaColors[effectiveTheme] || '#ffffff');
+      }
 
       const bannerEl = document.getElementById('pub-announcement');
       const bText = (settings.banner_text || '').trim();
@@ -3488,7 +3782,7 @@
       const stage = document.getElementById('lb-stage');
       const zoomed = img.classList.toggle('zoomed');
       stage.classList.toggle('is-zoomed', zoomed);
-      document.getElementById('lb-zoom-btn').textContent = zoomed ? 'Zoom 1x' : 'Zoom 2x';
+      document.getElementById('lb-zoom-btn').textContent = zoomed ? '🔍 1x' : '🔍 2x';
     }
     function renderLightbox() {
       const p = filteredPublicProducts[lightboxIndex];
@@ -3499,10 +3793,13 @@
       document.getElementById('lb-counter').textContent = p.badge ? `${p.category} · ${p.badge}` : `${p.category}`;
       img.src = p.image_url;
       document.getElementById('lb-title').textContent = p.name;
-      document.getElementById('lb-desc').textContent = p.description || '';
+      const descEl = document.getElementById('lb-desc');
+      const descTxt = (p.description || '').trim();
+      descEl.textContent = descTxt;
+      descEl.classList.toggle('hidden', !descTxt);
       document.getElementById('lb-p-may').textContent = fmtMoney(p.price_mayoreo);
       document.getElementById('lb-p-gran').textContent = fmtMoney(p.price_gran_mayoreo);
-      document.getElementById('lb-zoom-btn').textContent = 'Zoom 2x';
+      document.getElementById('lb-zoom-btn').textContent = '🔍 2x';
       updateLightboxQty();
     }
     function updateLightboxQty() {
@@ -4995,6 +5292,7 @@
 
     // ================= INICIO =================
     applyLogos();
+    applyThemeAndBanner();
     handleRoute();
     initAuth();
     loadPublicData();
