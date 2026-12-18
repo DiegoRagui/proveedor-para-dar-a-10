@@ -2699,6 +2699,52 @@
       touch-action: none;
     }
 
+
+    /* ================= ANIMACIÓN SUTIL AL AGREGAR + DEGRADADO AMBIENTAL SUAVE ================= */
+    @keyframes addQtyPulse {
+      0% { transform: scale(1); }
+      38% { transform: scale(1.16); }
+      72% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    @keyframes addCardFlash {
+      0% { box-shadow: 0 0 0 2px var(--pub-accent), 0 0 0 0 rgba(29, 78, 216, 0.28); }
+      55% { box-shadow: 0 0 0 2px var(--pub-accent), 0 0 0 7px rgba(29, 78, 216, 0); }
+      100% { box-shadow: 0 0 0 2px var(--pub-accent), 0 0 0 0 rgba(29, 78, 216, 0); }
+    }
+    @keyframes floatBarBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.022); }
+      100% { transform: scale(1); }
+    }
+
+    .anim-qty-pop {
+      animation: addQtyPulse 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .anim-card-flash .pub-thumb {
+      animation: addCardFlash 0.48s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .wa-float-bar.anim-bump {
+      animation: floatBarBump 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* Degradado ambiental muy suave en la vista pública (se adapta a cada fondo y acento) */
+    #public-view {
+      --pub-ambient-1: color-mix(in srgb, var(--pub-accent) 5%, transparent);
+      --pub-ambient-2: color-mix(in srgb, var(--pub-accent) 3%, transparent);
+    }
+    #public-view,
+    #public-view .pub-welcome,
+    #public-view .pub-grid {
+      background-image:
+        radial-gradient(ellipse 90% 42% at 50% 0%, var(--pub-ambient-1), transparent 72%),
+        radial-gradient(ellipse 75% 45% at 85% 24%, var(--pub-ambient-2), transparent 75%);
+    }
+    #public-view[data-theme="dark"] {
+      --pub-ambient-1: color-mix(in srgb, var(--pub-accent) 11%, transparent);
+      --pub-ambient-2: rgba(56, 189, 248, 0.04);
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receipt-capture-area, #receipt-capture-area *,
@@ -4617,8 +4663,34 @@
       savePublicCartStorage();
     }
 
+    let _lastAddedPubId = null;
+
+    function pulseElement(el, cls) {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function playAddFeedback(id) {
+      const idx = filteredPublicProducts.findIndex(x => String(x.id) === String(id));
+      const grid = document.getElementById('pub-grid');
+      if (idx >= 0 && grid && grid.children[idx]) {
+        const cardEl = grid.children[idx];
+        pulseElement(cardEl, 'anim-card-flash');
+        pulseElement(cardEl.querySelector('.pub-card-stepper'), 'anim-qty-pop');
+      }
+      if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        pulseElement(document.getElementById('lb-qty-val'), 'anim-qty-pop');
+      }
+      const floatBar = document.querySelector('#wa-float-bar .wa-float-bar');
+      pulseElement(floatBar, 'anim-bump');
+    }
+
     function setPubCartQty(id, qty) {
+      const prev = publicCart[id] || 0;
       const q = Math.max(0, parseInt(qty, 10) || 0);
+      const isIncrease = q > prev;
       if (q <= 0) delete publicCart[id];
       else publicCart[id] = q;
       savePublicCartStorage();
@@ -4626,6 +4698,10 @@
       updatePubFloatBar();
       if (!document.getElementById('lightbox').classList.contains('hidden')) updateLightboxQty();
       if (!document.getElementById('pub-cart-sheet').classList.contains('hidden')) renderPublicCartSheet();
+      if (isIncrease) {
+        _lastAddedPubId = id;
+        requestAnimationFrame(() => playAddFeedback(id));
+      }
     }
 
     function incrementPubCart(id) {
