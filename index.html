@@ -2082,6 +2082,75 @@
       border: 1px solid var(--border);
     }
 
+
+    /* ================= MEJORAS VISTA PÚBLICA (ORDEN, OFERTAS, VOLVER ARRIBA) ================= */
+    .pub-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pub-sort-select {
+      height: 38px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--pub-border, #e5e7eb);
+      background: var(--pub-subtle, #eff1f4);
+      color: var(--pub-text, #111827);
+      font-size: 0.78rem;
+      font-weight: 600;
+      outline: none;
+      flex-shrink: 0;
+      max-width: 130px;
+      cursor: pointer;
+    }
+    #public-view .pill.offer-pill {
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+    #public-view .pill.offer-pill.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    #public-view[data-theme="dark"] .pill.offer-pill {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+    }
+    #public-view[data-theme="dark"] .pill.offer-pill.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    .pub-scroll-top {
+      position: fixed;
+      right: 14px;
+      bottom: calc(18px + var(--safe-bottom));
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--pub-border, #e5e7eb);
+      background: var(--pub-surface, #ffffff);
+      color: var(--pub-text, #111827);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 48;
+      transition: transform 0.15s, bottom 0.2s, opacity 0.2s;
+    }
+    .pub-scroll-top:active { transform: scale(0.92); }
+    .pub-scroll-top.has-cart { bottom: calc(82px + var(--safe-bottom)); }
+    .pub-scroll-top svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receipt-capture-area, #receipt-capture-area *,
@@ -2146,9 +2215,16 @@
 
       <section class="pub-filters">
         <div class="pub-filters-inner">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="search" id="pub-search" class="search-input" placeholder="Buscar producto..." />
+          <div class="pub-filter-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="pub-search" class="search-input" placeholder="Buscar producto..." />
+            </div>
+            <select id="pub-sort" class="pub-sort-select" aria-label="Ordenar productos">
+              <option value="newest">Más nuevos</option>
+              <option value="price_asc">Menor precio</option>
+              <option value="price_desc">Mayor precio</option>
+            </select>
           </div>
           <div class="pills-row" id="pub-cat-pills"></div>
         </div>
@@ -2172,6 +2248,10 @@
         <button type="button" class="wa-float-cta" onclick="event.stopPropagation(); openPublicCartSheet()">Ver pedido ›</button>
       </div>
     </div>
+
+    <button type="button" id="pub-scroll-top" class="pub-scroll-top hidden" onclick="scrollPublicToTop()" aria-label="Volver arriba" title="Volver arriba">
+      <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
   </div>
 
   <!-- Hoja de Producto Moderna (sin #) -->
@@ -2181,6 +2261,10 @@
       <div class="pd-topbar">
         <span id="lb-counter" class="pd-cat-pill"></span>
         <div class="pd-top-actions">
+          <button type="button" class="pd-icon-btn" id="lb-share-btn" onclick="shareCurrentProduct()" aria-label="Compartir producto" title="Compartir enlace">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span>Compartir</span>
+          </button>
           <button type="button" class="pd-icon-btn" id="lb-zoom-btn" onclick="toggleZoom()">🔍 2x</button>
           <button type="button" class="pd-icon-btn close-x" onclick="closeLightbox()" aria-label="Cerrar">✕</button>
         </div>
@@ -3161,8 +3245,10 @@
     // Estado Público
     let filteredPublicProducts = [];
     let activeCategory = 'Todo';
+    let publicSort = 'newest';
     let publicCart = loadPublicCartStorage();
     let lightboxIndex = 0;
+    let deepLinkHandled = false;
 
     // Estado Admin
     let currentSession = null;
@@ -3416,6 +3502,7 @@
         renderCategoryPills();
         renderPublicGrid();
         updatePubFloatBar();
+        if (!isAdminRoute() && !deepLinkHandled) checkProductDeepLink();
 
         if (currentSession) {
           populateAdminForms();
@@ -3569,15 +3656,26 @@
       if (changed) savePublicCartStorage();
     }
 
+    function hasOfferProducts(list) {
+      return list.some(p => String(p.badge || '').trim().toUpperCase() === 'OFERTA');
+    }
+
     function renderCategoryPills() {
       const wrap = document.getElementById('pub-cat-pills');
       const activeProds = getActiveProducts();
+      const hasOffers = hasOfferProducts(activeProds);
       const catsWithStock = new Set(activeProds.map(p => p.category));
       const visibleCats = categories.map(c => c.name).filter(name => catsWithStock.has(name));
-      if (activeCategory !== 'Todo' && !visibleCats.includes(activeCategory)) activeCategory = 'Todo';
-      const allCats = ['Todo', ...visibleCats];
-      wrap.innerHTML = allCats.map(cat =>
-        `<button type="button" class="pill ${activeCategory === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+
+      if (activeCategory === '__OFERTAS__' && !hasOffers) activeCategory = 'Todo';
+      else if (activeCategory !== 'Todo' && activeCategory !== '__OFERTAS__' && !visibleCats.includes(activeCategory)) activeCategory = 'Todo';
+
+      const pillItems = [{ key: 'Todo', label: 'Todo', extra: '' }];
+      if (hasOffers) pillItems.push({ key: '__OFERTAS__', label: '🔥 Ofertas', extra: 'offer-pill' });
+      visibleCats.forEach(c => pillItems.push({ key: c, label: c, extra: '' }));
+
+      wrap.innerHTML = pillItems.map(item =>
+        `<button type="button" class="pill ${item.extra} ${activeCategory === item.key ? 'active' : ''}" data-cat="${escapeHtml(item.key)}">${escapeHtml(item.label)}</button>`
       ).join('');
       wrap.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3589,17 +3687,30 @@
     }
 
     document.getElementById('pub-search').addEventListener('input', renderPublicGrid);
+    document.getElementById('pub-sort').addEventListener('change', (e) => {
+      publicSort = e.target.value || 'newest';
+      renderPublicGrid();
+    });
 
     function renderPublicGrid() {
       const activeProds = getActiveProducts();
       const q = (document.getElementById('pub-search').value || '').trim().toLowerCase();
       filteredPublicProducts = activeProds.filter(p => {
-        const matchCat = activeCategory === 'Todo' || p.category === activeCategory;
+        const matchCat =
+          activeCategory === 'Todo' ||
+          (activeCategory === '__OFERTAS__'
+            ? String(p.badge || '').trim().toUpperCase() === 'OFERTA'
+            : p.category === activeCategory);
         const matchQ = !q ||
           (p.name || '').toLowerCase().includes(q) ||
           (p.description || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
+      if (publicSort === 'price_asc') {
+        filteredPublicProducts.sort((a, b) => Number(a.price_mayoreo || 0) - Number(b.price_mayoreo || 0));
+      } else if (publicSort === 'price_desc') {
+        filteredPublicProducts.sort((a, b) => Number(b.price_mayoreo || 0) - Number(a.price_mayoreo || 0));
+      }
       document.getElementById('pub-count').textContent =
         activeProds.length === 1 ? '1 producto disponible' : `${activeProds.length} productos disponibles`;
 
@@ -3681,12 +3792,13 @@
     function updatePubFloatBar() {
       const bar = document.getElementById('wa-float-bar');
       const s = getPubCartSummary();
-      if (s.totalPieces === 0) { bar.classList.add('hidden'); return; }
+      if (s.totalPieces === 0) { bar.classList.add('hidden'); updateScrollTopBtn(); return; }
       bar.classList.remove('hidden');
       document.getElementById('wa-float-title').textContent =
         `${s.totalPieces} ${s.totalPieces === 1 ? 'pza' : 'pzas'} (${s.itemsCount} ${s.itemsCount === 1 ? 'producto' : 'productos'})`;
       document.getElementById('wa-float-sub').textContent =
         `May. ${fmtPriceShort(s.totalMay)} · Gran ${fmtPriceShort(s.totalGran)}`;
+      updateScrollTopBtn();
     }
 
     function openPublicCartSheet() {
@@ -3771,7 +3883,94 @@
       document.getElementById('lb-stage').classList.remove('is-zoomed');
       document.getElementById('lightbox').classList.add('hidden');
       document.body.style.overflow = '';
+      if (new URLSearchParams(window.location.search).has('p')) {
+        history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
     }
+
+    function checkProductDeepLink() {
+      const pParam = new URLSearchParams(window.location.search).get('p');
+      if (!pParam) return;
+      deepLinkHandled = true;
+      const targetId = String(pParam).trim();
+      let idx = filteredPublicProducts.findIndex(x => String(x.id) === targetId);
+      if (idx === -1) {
+        activeCategory = 'Todo';
+        document.getElementById('pub-search').value = '';
+        renderCategoryPills();
+        renderPublicGrid();
+        idx = filteredPublicProducts.findIndex(x => String(x.id) === targetId);
+      }
+      if (idx !== -1) openLightbox(idx);
+      else showToast('Este producto ya no está disponible');
+    }
+
+    async function shareCurrentProduct() {
+      const p = filteredPublicProducts[lightboxIndex];
+      if (!p) return;
+      const shareUrl = `${getPublicStoreUrl()}?p=${encodeURIComponent(p.id)}`;
+      const shareText = `${p.name} · Mayoreo ${fmtPriceShort(p.price_mayoreo)} / Gran Mayoreo ${fmtPriceShort(p.price_gran_mayoreo)}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${p.name} — ${settings.store_name}`, text: shareText, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => showToast('Enlace del producto copiado'))
+          .catch(() => fallbackCopyText(shareUrl, 'Enlace del producto copiado'));
+      } else {
+        fallbackCopyText(shareUrl, 'Enlace del producto copiado');
+      }
+    }
+
+    function fallbackCopyText(txt, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(okMsg || 'Copiado'); } catch { showToast(txt); }
+      document.body.removeChild(ta);
+    }
+
+    // Deslizar con el dedo (swipe) en la ficha de producto
+    (function initLightboxSwipe() {
+      const stage = document.getElementById('lb-stage');
+      if (!stage) return;
+      let startX = 0, startY = 0, tracking = false;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        const img = document.getElementById('lb-img');
+        if (img && img.classList.contains('zoomed')) { tracking = false; return; }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (!tracking || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          navLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
+
+    // Botón flotante Volver arriba
+    function updateScrollTopBtn() {
+      const btn = document.getElementById('pub-scroll-top');
+      if (!btn) return;
+      const show = !isAdminRoute() && window.scrollY > 420;
+      btn.classList.toggle('hidden', !show);
+      const floatBar = document.getElementById('wa-float-bar');
+      btn.classList.toggle('has-cart', !!(floatBar && !floatBar.classList.contains('hidden')));
+    }
+    function scrollPublicToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('scroll', updateScrollTopBtn, { passive: true });
     function navLightbox(dir) {
       if (filteredPublicProducts.length === 0) return;
       lightboxIndex = (lightboxIndex + dir + filteredPublicProducts.length) % filteredPublicProducts.length;
