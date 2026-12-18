@@ -5344,7 +5344,7 @@
           if (p) item.price = t === 'Mayoreo' ? Number(p.price_mayoreo) : Number(p.price_gran_mayoreo);
         }
       });
-      renderPosCatalog();
+      if (!updatePosAllPricesUI()) renderPosCatalog();
       updateCheckoutBar();
       if (!document.getElementById('checkout-sheet').classList.contains('hidden')) renderCheckoutSheet();
     }
@@ -5398,7 +5398,7 @@
           const price = currentTariff === 'Mayoreo' ? p.price_mayoreo : p.price_gran_mayoreo;
           const qty = getCartQtyForProduct(p.id);
           return `
-            <div class="pos-card ${qty > 0 ? 'in-cart' : ''}" onclick="addCatalogItemToCart(${p.id})">
+            <div class="pos-card ${qty > 0 ? 'in-cart' : ''}" data-pid="${p.id}" onclick="addCatalogItemToCart(${p.id})">
               <div class="pos-thumb">
                 <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
                 <span class="badge-code">#${p.id}</span>
@@ -5415,20 +5415,81 @@
           const price = currentTariff === 'Mayoreo' ? p.price_mayoreo : p.price_gran_mayoreo;
           const qty = getCartQtyForProduct(p.id);
           return `
-            <div class="pos-list-row" onclick="addCatalogItemToCart(${p.id})">
+            <div class="pos-list-row" data-pid="${p.id}" onclick="addCatalogItemToCart(${p.id})">
               <img src="${escapeHtml(p.image_url)}" alt="" loading="lazy" />
               <div style="flex:1;min-width:0">
                 <div style="font-size:0.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(p.name)}</div>
                 <div style="font-size:0.74rem;color:var(--muted)">#${p.id} · ${escapeHtml(p.category)}</div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+              <div class="pos-list-right" style="display:flex;align-items:center;gap:8px;flex-shrink:0">
                 ${qty > 0 ? `<span class="pos-qty-badge" style="position:static">${qty}</span>` : ''}
-                <strong style="color:var(--accent);font-size:0.88rem">${fmtMoney(price)}</strong>
+                <strong class="pos-price-lbl" style="color:var(--accent);font-size:0.88rem">${fmtMoney(price)}</strong>
               </div>
             </div>`;
         }).join('') + `</div>`;
       }
     }
+    function updatePosItemUI(id) {
+      const container = document.getElementById('pos-catalog-container');
+      if (!container) return false;
+      const qty = getCartQtyForProduct(id);
+
+      const cardEl = container.querySelector(`.pos-card[data-pid="${String(id)}"]`);
+      if (cardEl) {
+        cardEl.classList.toggle('in-cart', qty > 0);
+        const thumb = cardEl.querySelector('.pos-thumb');
+        if (thumb) {
+          let badge = thumb.querySelector('.pos-qty-badge');
+          if (qty > 0) {
+            if (!badge) {
+              thumb.insertAdjacentHTML('beforeend', `<span class="pos-qty-badge">${qty}</span>`);
+              badge = thumb.querySelector('.pos-qty-badge');
+            } else {
+              badge.textContent = String(qty);
+            }
+          } else if (badge) {
+            badge.remove();
+          }
+        }
+        return true;
+      }
+
+      const rowEl = container.querySelector(`.pos-list-row[data-pid="${String(id)}"]`);
+      if (rowEl) {
+        const right = rowEl.querySelector('.pos-list-right');
+        if (right) {
+          let badge = right.querySelector('.pos-qty-badge');
+          if (qty > 0) {
+            if (!badge) {
+              right.insertAdjacentHTML('afterbegin', `<span class="pos-qty-badge" style="position:static">${qty}</span>`);
+            } else {
+              badge.textContent = String(qty);
+            }
+          } else if (badge) {
+            badge.remove();
+          }
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function updatePosAllPricesUI() {
+      const container = document.getElementById('pos-catalog-container');
+      if (!container) return false;
+      const cards = container.querySelectorAll('[data-pid]');
+      if (cards.length === 0) return false;
+      const map = new Map(getActiveProducts().map(p => [String(p.id), p]));
+      cards.forEach(el => {
+        const p = map.get(el.dataset.pid);
+        if (!p) return;
+        const price = currentTariff === 'Mayoreo' ? p.price_mayoreo : p.price_gran_mayoreo;
+        const priceEl = el.querySelector('.pos-price, .pos-price-lbl');
+        if (priceEl) priceEl.textContent = fmtMoney(price);
+      });
+      return true;
+    }
+
     function addCatalogItemToCart(id) {
       const p = getActiveProducts().find(x => x.id === id);
       if (!p) return;
@@ -5437,7 +5498,7 @@
       const price = currentTariff === 'Mayoreo' ? Number(p.price_mayoreo) : Number(p.price_gran_mayoreo);
       if (existing) { existing.qty += 1; existing.price = price; }
       else cart.push({ key, id: p.id, name: p.name, price, qty: 1, isQuick: false, image_url: p.image_url });
-      renderPosCatalog();
+      if (!updatePosItemUI(id)) renderPosCatalog();
       updateCheckoutBar();
     }
     function updateCheckoutBar() {
@@ -5479,9 +5540,11 @@
     function updateCartQty(key, delta) {
       const idx = cart.findIndex(c => c.key === key);
       if (idx < 0) return;
+      const itemId = !cart[idx].isQuick ? cart[idx].id : null;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderPosCatalog(); updateCheckoutBar();
+      if (itemId != null) { if (!updatePosItemUI(itemId)) renderPosCatalog(); }
+      updateCheckoutBar();
       if (cart.length === 0) closeCheckoutSheet();
       else renderCheckoutSheet();
     }
