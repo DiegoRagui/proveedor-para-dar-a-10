@@ -2632,6 +2632,8 @@
       backdrop-filter: blur(14px) saturate(180%);
       -webkit-backdrop-filter: blur(14px) saturate(180%);
       z-index: 3;
+    }
+    .pub-card-stepper.anim-mount {
       animation: cardPillPop 0.22s cubic-bezier(0.32, 0.72, 0, 1);
     }
     @keyframes cardPillPop {
@@ -4620,22 +4622,11 @@
       grid.innerHTML = filteredPublicProducts.map((p, idx) => {
         const qty = publicCart[p.id] || 0;
         return `
-          <div class="pub-card ${qty > 0 ? 'in-cart' : ''}" onclick="openLightbox(${idx})">
+          <div class="pub-card ${qty > 0 ? 'in-cart' : ''}" data-pid="${p.id}" onclick="openLightbox(${idx})">
             <div class="pub-thumb">
               <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
               ${getPublicBadgeHtml(p)}
-              ${qty > 0
-                ? `<div class="pub-card-stepper" onclick="event.stopPropagation()">
-                     <button type="button" class="pub-cs-btn" onclick="event.stopPropagation(); setPubCartQty(${p.id}, ${qty - 1})" aria-label="${qty === 1 ? 'Quitar del pedido' : 'Restar uno'}">
-                       ${qty === 1
-                         ? '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
-                         : '−'}
-                     </button>
-                     <span class="pub-cs-qty">${qty}</span>
-                     <button type="button" class="pub-cs-btn" onclick="event.stopPropagation(); incrementPubCart(${p.id})" aria-label="Sumar uno">+</button>
-                   </div>`
-                : `<button type="button" class="pub-add-btn" onclick="event.stopPropagation(); incrementPubCart(${p.id})" aria-label="Agregar al pedido">+</button>`
-              }
+              ${buildPubCardControlHtml(p.id, qty, false)}
             </div>
             <div class="pub-info">
               <div class="pub-name">${escapeHtml(p.name)}</div>
@@ -4665,6 +4656,22 @@
 
     let _lastAddedPubId = null;
 
+    const TRASH_SVG_HTML = '<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+    function buildPubCardControlHtml(id, qty, animateMount) {
+      if (qty > 0) {
+        const mountCls = animateMount ? ' anim-mount' : '';
+        const decIcon = qty === 1 ? TRASH_SVG_HTML : '−';
+        const decLabel = qty === 1 ? 'Quitar del pedido' : 'Restar uno';
+        return `<div class="pub-card-stepper${mountCls}" onclick="event.stopPropagation()">
+          <button type="button" class="pub-cs-btn" onclick="event.stopPropagation(); setPubCartQty(${id}, ${qty - 1})" aria-label="${decLabel}">${decIcon}</button>
+          <span class="pub-cs-qty">${qty}</span>
+          <button type="button" class="pub-cs-btn" onclick="event.stopPropagation(); incrementPubCart(${id})" aria-label="Sumar uno">+</button>
+        </div>`;
+      }
+      return `<button type="button" class="pub-add-btn" onclick="event.stopPropagation(); incrementPubCart(${id})" aria-label="Agregar al pedido">+</button>`;
+    }
+
     function pulseElement(el, cls) {
       if (!el) return;
       el.classList.remove(cls);
@@ -4672,14 +4679,44 @@
       el.classList.add(cls);
     }
 
-    function playAddFeedback(id) {
-      const idx = filteredPublicProducts.findIndex(x => String(x.id) === String(id));
+    function updatePublicCardUI(id, prevQty, newQty) {
       const grid = document.getElementById('pub-grid');
-      if (idx >= 0 && grid && grid.children[idx]) {
-        const cardEl = grid.children[idx];
-        pulseElement(cardEl, 'anim-card-flash');
-        pulseElement(cardEl.querySelector('.pub-card-stepper'), 'anim-qty-pop');
+      if (!grid) return false;
+      const cardEl = grid.querySelector(`.pub-card[data-pid="${String(id)}"]`);
+      if (!cardEl) return false;
+      const thumb = cardEl.querySelector('.pub-thumb');
+      if (!thumb) return false;
+
+      cardEl.classList.toggle('in-cart', newQty > 0);
+
+      const existingStepper = thumb.querySelector('.pub-card-stepper');
+      const existingAddBtn = thumb.querySelector('.pub-add-btn');
+
+      if (newQty > 0) {
+        if (!existingStepper) {
+          if (existingAddBtn) existingAddBtn.remove();
+          thumb.insertAdjacentHTML('beforeend', buildPubCardControlHtml(id, newQty, true));
+        } else {
+          const qtyEl = existingStepper.querySelector('.pub-cs-qty');
+          if (qtyEl) qtyEl.textContent = String(newQty);
+          const decBtn = existingStepper.querySelectorAll('.pub-cs-btn')[0];
+          if (decBtn) {
+            decBtn.setAttribute('aria-label', newQty === 1 ? 'Quitar del pedido' : 'Restar uno');
+            decBtn.innerHTML = newQty === 1 ? TRASH_SVG_HTML : '−';
+          }
+          if (newQty > prevQty) pulseElement(existingStepper, 'anim-qty-pop');
+        }
+        if (newQty > prevQty) pulseElement(cardEl, 'anim-card-flash');
+      } else {
+        if (existingStepper) existingStepper.remove();
+        if (!existingAddBtn) {
+          thumb.insertAdjacentHTML('beforeend', buildPubCardControlHtml(id, 0, false));
+        }
       }
+      return true;
+    }
+
+    function playAddFeedback(id) {
       if (!document.getElementById('lightbox').classList.contains('hidden')) {
         pulseElement(document.getElementById('lb-qty-val'), 'anim-qty-pop');
       }
@@ -4694,7 +4731,10 @@
       if (q <= 0) delete publicCart[id];
       else publicCart[id] = q;
       savePublicCartStorage();
-      renderPublicGrid();
+
+      const updatedInPlace = updatePublicCardUI(id, prev, q);
+      if (!updatedInPlace) renderPublicGrid();
+
       updatePubFloatBar();
       if (!document.getElementById('lightbox').classList.contains('hidden')) updateLightboxQty();
       if (!document.getElementById('pub-cart-sheet').classList.contains('hidden')) renderPublicCartSheet();
