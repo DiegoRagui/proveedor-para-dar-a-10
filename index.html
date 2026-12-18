@@ -2349,6 +2349,84 @@
       text-align: center;
     }
 
+
+    /* ================= AJUSTES OPCIÓN A: ACORDEONES PLEGABLES ================= */
+    .identity-actions-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.75fr;
+      gap: 7px;
+    }
+    .set-group-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 4px 0;
+    }
+    details.set-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    details.set-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    details.set-acc > summary::-webkit-details-marker { display: none; }
+    details.set-acc > summary:active { background: var(--subtle); }
+    .set-acc-head {
+      min-width: 0;
+      flex: 1;
+    }
+    .set-acc-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .set-acc-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .set-acc-chev {
+      width: 18px;
+      height: 18px;
+      stroke: var(--hint);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    details.set-acc[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+    details.set-acc[open] .set-acc-chev {
+      transform: rotate(180deg);
+      stroke: var(--text);
+    }
+    .set-acc-body {
+      padding: 14px;
+    }
+    .set-sub-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receipt-capture-area, #receipt-capture-area *,
@@ -2697,325 +2775,385 @@
           </div>
         </section>
 
-        <!-- ADMIN TAB 4: AJUSTES (DISEÑO TARJETAS + ÍCONO IPHONE) -->
+        <!-- ADMIN TAB 4: AJUSTES (OPCIÓN A — ACORDEONES PLEGABLES) -->
         <section id="tab-ajustes" class="hidden">
           <div class="settings-wrap">
+
+            <!-- 1. ACCESOS RÁPIDOS (SIEMPRE VISIBLE Y COMPACTO) -->
             <div class="set-card">
-              <div class="set-card-title">Tu tienda e ícono de iPhone</div>
-              <div class="identity-top">
+              <div class="identity-top" style="margin-bottom:11px">
                 <div class="identity-logo" id="set-id-logo"></div>
                 <div style="min-width:0;flex:1">
                   <div class="identity-name" id="set-id-name">Proveedor para dar a 10</div>
                   <div class="identity-url">proveedor-para-dar-a-10.vercel.app</div>
                 </div>
               </div>
-              <div class="identity-actions">
+              <div class="identity-actions-3">
                 <button type="button" class="btn btn-sm btn-dark" onclick="copyStoreLink()">Copiar enlace</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="goPublic()">Ver tienda</button>
-              </div>
-              <button type="button" class="btn btn-sm btn-outline btn-block" style="margin-bottom:12px" onclick="openQrModal()">Código QR descargable</button>
-              <div class="logo-preview-row">
-                <div style="flex:1;min-width:0">
-                  <div style="font-size:0.78rem;font-weight:600">Ícono de acceso directo en iPhone</div>
-                  <div style="font-size:0.7rem;color:var(--muted);margin-top:2px">Este logo se muestra en el encabezado de tu catálogo y al agregarlo a tu inicio.</div>
-                </div>
-                <div class="iphone-icon-demo">
-                  <div class="iphone-icon-box" id="set-iphone-icon"></div>
-                  <span class="iphone-icon-lbl">Proveedor 10</span>
-                </div>
-              </div>
-              <input type="file" id="set-logo-file" accept="image/*" class="hidden" onchange="handleLogoFileSelect()" />
-              <div style="display:flex;gap:8px;margin-top:10px">
-                <button type="button" class="btn btn-sm btn-outline" style="flex:1" id="btn-choose-logo" onclick="document.getElementById('set-logo-file').click()">Cambiar logo e ícono</button>
-                <button type="button" class="btn btn-sm btn-ghost btn-danger-ghost hidden" id="btn-remove-logo" onclick="confirmRemoveLogo()">Restaurar</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openQrModal()">QR</button>
               </div>
             </div>
 
-            <div class="set-card">
-              <div class="set-card-title">Colores, cintillo y tipografía</div>
+            <div class="set-group-label">Apariencia y catálogo</div>
 
-              <!-- Mis 5 colores predeterminados -->
-              <div class="form-group" style="margin-bottom:10px">
-                <label>Mis 5 colores guardados de la página</label>
-                <div class="saved-palette-bar" id="set-saved-palette"></div>
-                <div class="form-hint" style="margin-top:-6px">Toca cualquier círculo para cambiar tus 5 tonos de marca. Aparecerán como atajos en todos los colores de abajo.</div>
-              </div>
-
-              <!-- Cintillo de avisos -->
-              <div class="toggle-row" style="padding-top:6px;border-top:1px solid var(--border)">
-                <div>
-                  <div style="font-size:0.82rem;font-weight:600">Mostrar cintillo superior</div>
-                  <div style="font-size:0.7rem;color:var(--muted)">Franja arriba del catálogo público</div>
+            <!-- 2. CINTILLO DE AVISOS -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Cintillo de avisos</div>
+                  <div class="set-acc-sub">Franja superior para promos y mercancía nueva</div>
                 </div>
-                <label class="switch">
-                  <input type="checkbox" id="set-banner-enabled" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div class="form-group" style="margin-bottom:8px">
-                <label>Texto del aviso</label>
-                <input type="text" id="set-banner-text" class="input" placeholder="Ej. Llegó mercancía nueva · Envíos a todo México" />
-              </div>
-
-              <div class="color-control-row">
-                <div class="color-control-left">
-                  <div class="color-control-title">Fondo del cintillo</div>
-                  <div class="mini-palette" data-target="banner_bg_color"></div>
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600">Mostrar cintillo superior</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">Visible arriba del catálogo público</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="set-banner-enabled" />
+                    <span class="slider"></span>
+                  </label>
                 </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-banner-bg" class="color-circle-input" value="#1d4ed8" oninput="setUiColor('banner_bg_color', this.value)" />
-                  <button type="button" class="color-reset-btn" onclick="resetUiColor('banner_bg_color')">Auto</button>
+                <div class="form-group" style="margin-bottom:8px">
+                  <label>Texto del aviso</label>
+                  <input type="text" id="set-banner-text" class="input" placeholder="Ej. Llegó mercancía nueva · Envíos a todo México" />
                 </div>
-              </div>
-
-              <div class="color-control-row" style="margin-bottom:12px">
-                <div class="color-control-left">
-                  <div class="color-control-title">Letra del cintillo</div>
-                  <div class="mini-palette" data-target="banner_text_color"></div>
-                </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-banner-text" class="color-circle-input" value="#ffffff" oninput="setUiColor('banner_text_color', this.value)" />
-                  <button type="button" class="color-reset-btn" onclick="resetUiColor('banner_text_color')">Auto</button>
-                </div>
-              </div>
-
-              <!-- Fondo de la tienda -->
-              <div class="form-group" style="margin-bottom:8px;padding-top:8px;border-top:1px solid var(--border)">
-                <label>Fondo de la tienda</label>
-                <div class="theme-grid" id="set-theme-grid" style="grid-template-columns:repeat(6,1fr)">
-                  <button type="button" class="theme-opt active" data-theme="classic" onclick="pickThemeBg('classic')">
-                    <span class="theme-dot" style="background:#ffffff"></span><span>Blanco</span>
-                  </button>
-                  <button type="button" class="theme-opt" data-theme="warm" onclick="pickThemeBg('warm')">
-                    <span class="theme-dot" style="background:#f5efe4"></span><span>Crema</span>
-                  </button>
-                  <button type="button" class="theme-opt" data-theme="soft-gray" onclick="pickThemeBg('soft-gray')">
-                    <span class="theme-dot" style="background:#e5e7eb"></span><span>Gris</span>
-                  </button>
-                  <button type="button" class="theme-opt" data-theme="blush" onclick="pickThemeBg('blush')">
-                    <span class="theme-dot" style="background:#fce7f3"></span><span>Rosa</span>
-                  </button>
-                  <button type="button" class="theme-opt" data-theme="dark" onclick="pickThemeBg('dark')">
-                    <span class="theme-dot" style="background:#0f172a"></span><span>Oscuro</span>
-                  </button>
-                  <button type="button" class="theme-opt" data-theme="custom" onclick="pickThemeBg('custom')">
-                    <span class="theme-dot" id="custom-bg-dot" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ef4444)"></span><span>Libre</span>
-                  </button>
-                </div>
-                <div id="custom-bg-row" class="color-control-row hidden">
+                <div class="color-control-row">
                   <div class="color-control-left">
-                    <div class="color-control-title">Color de fondo libre</div>
-                    <div class="mini-palette" data-target="custom_bg_color"></div>
+                    <div class="color-control-title">Fondo del cintillo</div>
+                    <div class="mini-palette" data-target="banner_bg_color"></div>
                   </div>
                   <div class="color-control-right">
-                    <input type="color" id="cp-custom-bg" class="color-circle-input" value="#ffffff" oninput="setUiColor('custom_bg_color', this.value)" />
+                    <input type="color" id="cp-banner-bg" class="color-circle-input" value="#1d4ed8" oninput="setUiColor('banner_bg_color', this.value)" />
+                    <button type="button" class="color-reset-btn" onclick="resetUiColor('banner_bg_color')">Auto</button>
+                  </div>
+                </div>
+                <div class="color-control-row" style="margin-bottom:0">
+                  <div class="color-control-left">
+                    <div class="color-control-title">Letra del cintillo</div>
+                    <div class="mini-palette" data-target="banner_text_color"></div>
+                  </div>
+                  <div class="color-control-right">
+                    <input type="color" id="cp-banner-text" class="color-circle-input" value="#ffffff" oninput="setUiColor('banner_text_color', this.value)" />
+                    <button type="button" class="color-reset-btn" onclick="resetUiColor('banner_text_color')">Auto</button>
                   </div>
                 </div>
               </div>
+            </details>
 
-              <!-- Color de acento -->
-              <div class="color-control-row">
-                <div class="color-control-left">
-                  <div class="color-control-title">Color de acento (botones y filtros)</div>
-                  <div class="mini-palette" data-target="theme_accent"></div>
+            <!-- 3. COLORES Y TIPOGRAFÍA -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Colores y tipografía</div>
+                  <div class="set-acc-sub">Tus 5 tonos, fondo, letras claro/oscuro, precios y fuente</div>
                 </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-accent" class="color-circle-input" value="#1d4ed8" oninput="pickThemeAccent(this.value)" />
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <div class="form-group" style="margin-bottom:10px">
+                  <label>Mis 5 colores guardados de la página</label>
+                  <div class="saved-palette-bar" id="set-saved-palette"></div>
+                  <div class="form-hint" style="margin-top:-6px">Toca cualquier círculo para definir tus 5 tonos de marca; salen como atajos en cada color.</div>
                 </div>
-              </div>
 
-              <!-- Colores de letras (Modo claro y Modo oscuro) -->
-              <div class="color-control-row">
-                <div class="color-control-left">
-                  <div class="color-control-title">Letras en modo claro</div>
-                  <div class="mini-palette" data-target="text_color_light"></div>
+                <div class="form-group" style="margin-bottom:8px;padding-top:8px;border-top:1px solid var(--border)">
+                  <label>Fondo de la tienda</label>
+                  <div class="theme-grid" id="set-theme-grid" style="grid-template-columns:repeat(6,1fr)">
+                    <button type="button" class="theme-opt active" data-theme="classic" onclick="pickThemeBg('classic')">
+                      <span class="theme-dot" style="background:#ffffff"></span><span>Blanco</span>
+                    </button>
+                    <button type="button" class="theme-opt" data-theme="warm" onclick="pickThemeBg('warm')">
+                      <span class="theme-dot" style="background:#f5efe4"></span><span>Crema</span>
+                    </button>
+                    <button type="button" class="theme-opt" data-theme="soft-gray" onclick="pickThemeBg('soft-gray')">
+                      <span class="theme-dot" style="background:#e5e7eb"></span><span>Gris</span>
+                    </button>
+                    <button type="button" class="theme-opt" data-theme="blush" onclick="pickThemeBg('blush')">
+                      <span class="theme-dot" style="background:#fce7f3"></span><span>Rosa</span>
+                    </button>
+                    <button type="button" class="theme-opt" data-theme="dark" onclick="pickThemeBg('dark')">
+                      <span class="theme-dot" style="background:#0f172a"></span><span>Oscuro</span>
+                    </button>
+                    <button type="button" class="theme-opt" data-theme="custom" onclick="pickThemeBg('custom')">
+                      <span class="theme-dot" id="custom-bg-dot" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ef4444)"></span><span>Libre</span>
+                    </button>
+                  </div>
+                  <div id="custom-bg-row" class="color-control-row hidden">
+                    <div class="color-control-left">
+                      <div class="color-control-title">Color de fondo libre</div>
+                      <div class="mini-palette" data-target="custom_bg_color"></div>
+                    </div>
+                    <div class="color-control-right">
+                      <input type="color" id="cp-custom-bg" class="color-circle-input" value="#ffffff" oninput="setUiColor('custom_bg_color', this.value)" />
+                    </div>
+                  </div>
                 </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-text-light" class="color-circle-input" value="#111827" oninput="setUiColor('text_color_light', this.value)" />
-                  <button type="button" class="color-reset-btn" onclick="resetUiColor('text_color_light')">Auto</button>
-                </div>
-              </div>
 
-              <div class="color-control-row">
-                <div class="color-control-left">
-                  <div class="color-control-title">Letras en modo oscuro</div>
-                  <div class="mini-palette" data-target="text_color_dark"></div>
+                <div class="color-control-row">
+                  <div class="color-control-left">
+                    <div class="color-control-title">Color de acento (botones y filtros)</div>
+                    <div class="mini-palette" data-target="theme_accent"></div>
+                  </div>
+                  <div class="color-control-right">
+                    <input type="color" id="cp-accent" class="color-circle-input" value="#1d4ed8" oninput="pickThemeAccent(this.value)" />
+                  </div>
                 </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-text-dark" class="color-circle-input" value="#f8fafc" oninput="setUiColor('text_color_dark', this.value)" />
-                  <button type="button" class="color-reset-btn" onclick="resetUiColor('text_color_dark')">Auto</button>
+
+                <div class="color-control-row">
+                  <div class="color-control-left">
+                    <div class="color-control-title">Letras en modo claro</div>
+                    <div class="mini-palette" data-target="text_color_light"></div>
+                  </div>
+                  <div class="color-control-right">
+                    <input type="color" id="cp-text-light" class="color-circle-input" value="#111827" oninput="setUiColor('text_color_light', this.value)" />
+                    <button type="button" class="color-reset-btn" onclick="resetUiColor('text_color_light')">Auto</button>
+                  </div>
                 </div>
-              </div>
 
-              <div class="text-preview-strip">
-                <div class="tp-box" id="tp-light-box" style="background:#ffffff;color:#111827">Texto modo claro</div>
-                <div class="tp-box" id="tp-dark-box" style="background:#0f172a;color:#f8fafc;border-color:#1e293b">Texto modo oscuro</div>
-              </div>
-
-              <!-- Colores de precios -->
-              <div class="color-control-row">
-                <div class="color-control-left">
-                  <div class="color-control-title">Color precio Mayoreo</div>
-                  <div class="mini-palette" data-target="price_may_color"></div>
+                <div class="color-control-row">
+                  <div class="color-control-left">
+                    <div class="color-control-title">Letras en modo oscuro</div>
+                    <div class="mini-palette" data-target="text_color_dark"></div>
+                  </div>
+                  <div class="color-control-right">
+                    <input type="color" id="cp-text-dark" class="color-circle-input" value="#f8fafc" oninput="setUiColor('text_color_dark', this.value)" />
+                    <button type="button" class="color-reset-btn" onclick="resetUiColor('text_color_dark')">Auto</button>
+                  </div>
                 </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-price-may" class="color-circle-input" value="#111827" oninput="setUiColor('price_may_color', this.value)" />
-                  <button type="button" class="color-reset-btn" onclick="resetUiColor('price_may_color')">Auto</button>
+
+                <div class="text-preview-strip">
+                  <div class="tp-box" id="tp-light-box" style="background:#ffffff;color:#111827">Texto modo claro</div>
+                  <div class="tp-box" id="tp-dark-box" style="background:#0f172a;color:#f8fafc;border-color:#1e293b">Texto modo oscuro</div>
                 </div>
-              </div>
 
-              <div class="color-control-row" style="margin-bottom:12px">
-                <div class="color-control-left">
-                  <div class="color-control-title">Color precio Gran Mayoreo</div>
-                  <div class="mini-palette" data-target="price_gran_color"></div>
+                <div class="color-control-row">
+                  <div class="color-control-left">
+                    <div class="color-control-title">Color precio Mayoreo</div>
+                    <div class="mini-palette" data-target="price_may_color"></div>
+                  </div>
+                  <div class="color-control-right">
+                    <input type="color" id="cp-price-may" class="color-circle-input" value="#111827" oninput="setUiColor('price_may_color', this.value)" />
+                    <button type="button" class="color-reset-btn" onclick="resetUiColor('price_may_color')">Auto</button>
+                  </div>
                 </div>
-                <div class="color-control-right">
-                  <input type="color" id="cp-price-gran" class="color-circle-input" value="#1d4ed8" oninput="setUiColor('price_gran_color', this.value)" />
-                  <button type="button" class="color-reset-btn" onclick="resetUiColor('price_gran_color')">Auto</button>
+
+                <div class="color-control-row" style="margin-bottom:12px">
+                  <div class="color-control-left">
+                    <div class="color-control-title">Color precio Gran Mayoreo</div>
+                    <div class="mini-palette" data-target="price_gran_color"></div>
+                  </div>
+                  <div class="color-control-right">
+                    <input type="color" id="cp-price-gran" class="color-circle-input" value="#1d4ed8" oninput="setUiColor('price_gran_color', this.value)" />
+                    <button type="button" class="color-reset-btn" onclick="resetUiColor('price_gran_color')">Auto</button>
+                  </div>
                 </div>
-              </div>
 
-              <!-- Estilo de letra -->
-              <div class="form-group" style="margin-bottom:12px;padding-top:8px;border-top:1px solid var(--border)">
-                <label>Estilo de letra (tipografía)</label>
-                <div class="font-grid" id="set-font-grid">
-                  <button type="button" class="font-opt active" data-font="modern" onclick="pickFontStyle('modern')">
-                    <span class="font-opt-sample" style="font-family:-apple-system,sans-serif">Proveedor 10</span>
-                    <span class="font-opt-name">Moderna (iPhone)</span>
-                  </button>
-                  <button type="button" class="font-opt" data-font="rounded" onclick="pickFontStyle('rounded')">
-                    <span class="font-opt-sample" style="font-family:'Nunito',sans-serif">Proveedor 10</span>
-                    <span class="font-opt-name">Redondeada</span>
-                  </button>
-                  <button type="button" class="font-opt" data-font="editorial" onclick="pickFontStyle('editorial')">
-                    <span class="font-opt-sample" style="font-family:'Playfair Display',serif">Proveedor 10</span>
-                    <span class="font-opt-name">Elegante</span>
-                  </button>
-                  <button type="button" class="font-opt" data-font="compact" onclick="pickFontStyle('compact')">
-                    <span class="font-opt-sample" style="font-family:'Inter',sans-serif;letter-spacing:-0.02em">Proveedor 10</span>
-                    <span class="font-opt-name">Compacta</span>
-                  </button>
-                </div>
-              </div>
-
-              <button type="button" id="btn-save-appearance" class="btn btn-dark btn-block" onclick="saveAppearanceSettings()">Guardar colores y tipografía</button>
-            </div>
-
-            <div class="set-card">
-              <div class="set-card-title">Diseño y elementos del catálogo</div>
-              <div class="form-group" style="margin-bottom:12px">
-                <label>Forma de esquinas y fotos</label>
-                <div class="segmented-3" id="set-card-style-tabs">
-                  <button type="button" class="seg-btn active" data-cs="classic" onclick="pickCardStyle('classic')">Clásica</button>
-                  <button type="button" class="seg-btn" data-cs="rounded" onclick="pickCardStyle('rounded')">Redondeada</button>
-                  <button type="button" class="seg-btn" data-cs="elevated" onclick="pickCardStyle('elevated')">Tarjeta</button>
-                </div>
-              </div>
-
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:0.82rem;font-weight:600">Botón de modo oscuro para clientes</div>
-                  <div style="font-size:0.7rem;color:var(--muted)">Ícono de luna/sol en la barra superior</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="set-show-dark-toggle" checked />
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:0.82rem;font-weight:600">Contador de productos disponibles</div>
-                  <div style="font-size:0.7rem;color:var(--muted)">Muestra cuántos artículos hay activos</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="set-show-count" checked />
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:0.82rem;font-weight:600">Etiqueta NUEVO automática</div>
-                  <div style="font-size:0.7rem;color:var(--muted)">Aparece en artículos recién subidos</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" id="set-show-new-badge" checked onchange="toggleNewDaysRow()" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div class="form-group" id="set-new-days-wrap" style="margin-bottom:12px">
-                <label>Días que un producto se muestra como "NUEVO"</label>
-                <input type="number" id="set-new-days" class="input" min="1" max="90" value="5" inputmode="numeric" />
-              </div>
-
-              <button type="button" id="btn-save-layout" class="btn btn-dark btn-block" onclick="saveAppearanceSettings()">Guardar diseño del catálogo</button>
-            </div>
-
-            <div class="set-card">
-              <div class="set-card-title">Portada del catálogo</div>
-              <div id="admin-cover-preview"></div>
-              <input type="file" id="set-cover-file" accept="image/*" class="hidden" onchange="handleCoverFileSelect()" />
-              <div style="display:flex;gap:8px">
-                <button type="button" class="btn btn-sm btn-outline" style="flex:1" id="btn-choose-cover" onclick="document.getElementById('set-cover-file').click()">Cambiar portada</button>
-                <button type="button" class="btn btn-sm btn-ghost btn-danger-ghost" id="btn-remove-cover" onclick="confirmRemoveCover()">Quitar</button>
-              </div>
-            </div>
-
-            <form id="settings-form" class="set-card">
-              <div class="set-card-title">Datos de tienda, regla de precios y redes</div>
-              <div class="form-group">
-                <label>Nombre de la tienda</label>
-                <input type="text" id="set-store-name" class="input" required />
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label>Bienvenida</label>
-                  <input type="text" id="set-welcome-title" class="input" required />
-                </div>
-                <div class="form-group">
-                  <label>Subtítulo</label>
-                  <input type="text" id="set-welcome-sub" class="input" required />
+                <div class="form-group" style="margin-bottom:0;padding-top:8px;border-top:1px solid var(--border)">
+                  <label>Estilo de letra (tipografía)</label>
+                  <div class="font-grid" id="set-font-grid" style="margin-bottom:0">
+                    <button type="button" class="font-opt active" data-font="modern" onclick="pickFontStyle('modern')">
+                      <span class="font-opt-sample" style="font-family:-apple-system,sans-serif">Proveedor 10</span>
+                      <span class="font-opt-name">Moderna (iPhone)</span>
+                    </button>
+                    <button type="button" class="font-opt" data-font="rounded" onclick="pickFontStyle('rounded')">
+                      <span class="font-opt-sample" style="font-family:'Nunito',sans-serif">Proveedor 10</span>
+                      <span class="font-opt-name">Redondeada</span>
+                    </button>
+                    <button type="button" class="font-opt" data-font="editorial" onclick="pickFontStyle('editorial')">
+                      <span class="font-opt-sample" style="font-family:'Playfair Display',serif">Proveedor 10</span>
+                      <span class="font-opt-name">Elegante</span>
+                    </button>
+                    <button type="button" class="font-opt" data-font="compact" onclick="pickFontStyle('compact')">
+                      <span class="font-opt-sample" style="font-family:'Inter',sans-serif;letter-spacing:-0.02em">Proveedor 10</span>
+                      <span class="font-opt-name">Compacta</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div class="form-group">
-                <label>Regla de precios (visible en catálogo público y pedido)</label>
-                <input type="text" id="set-price-rule" class="input" placeholder="Ej. Mayoreo desde 3 pzas · Gran mayoreo desde 12 pzas" />
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label>WhatsApp (con 52)</label>
-                  <input type="tel" id="set-whatsapp" class="input" required placeholder="527774381053" />
-                </div>
-                <div class="form-group">
-                  <label>Teléfono recibos</label>
-                  <input type="text" id="set-receipt-phone" class="input" placeholder="+52 777 438 1053" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label>Enlace de Facebook</label>
-                <input type="url" id="set-facebook" class="input" required />
-              </div>
-              <button type="submit" id="set-submit" class="btn btn-dark btn-block">Guardar cambios</button>
-            </form>
+            </details>
 
-            <div class="set-card">
-              <div class="set-card-title">Categorías del catálogo</div>
-              <div class="cat-chips-wrap" id="admin-cats-list"></div>
-              <div style="display:flex;gap:8px">
-                <input type="text" id="new-cat-input" class="input" placeholder="Nueva categoría..." />
-                <button type="button" class="btn btn-sm btn-dark" style="white-space:nowrap" onclick="addCategoryFromInput('new-cat-input')">+ Agregar</button>
-              </div>
-            </div>
+            <!-- 4. DISEÑO Y ELEMENTOS DEL CATÁLOGO -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Diseño y elementos del catálogo</div>
+                  <div class="set-acc-sub">Esquinas de fotos, modo oscuro, contador y etiqueta NUEVO</div>
+                </div>
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <div class="form-group" style="margin-bottom:12px">
+                  <label>Forma de esquinas y fotos</label>
+                  <div class="segmented-3" id="set-card-style-tabs">
+                    <button type="button" class="seg-btn active" data-cs="classic" onclick="pickCardStyle('classic')">Clásica</button>
+                    <button type="button" class="seg-btn" data-cs="rounded" onclick="pickCardStyle('rounded')">Redondeada</button>
+                    <button type="button" class="seg-btn" data-cs="elevated" onclick="pickCardStyle('elevated')">Tarjeta</button>
+                  </div>
+                </div>
 
-            <div class="set-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600">Botón de modo oscuro para clientes</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">Ícono de luna/sol en la barra superior</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="set-show-dark-toggle" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600">Contador de productos disponibles</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">Muestra cuántos artículos hay activos</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="set-show-count" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600">Etiqueta NUEVO automática</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">Aparece en artículos recién subidos</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="set-show-new-badge" checked onchange="toggleNewDaysRow()" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-group" id="set-new-days-wrap" style="margin-bottom:0">
+                  <label>Días que un producto se muestra como "NUEVO"</label>
+                  <input type="number" id="set-new-days" class="input" min="1" max="90" value="5" inputmode="numeric" />
+                </div>
+              </div>
+            </details>
+
+            <!-- BOTÓN UNIFICADO PARA GUARDAR CINTILLO + COLORES + DISEÑO -->
+            <button type="button" id="btn-save-appearance" class="btn btn-dark btn-block" style="padding:12px" onclick="saveAppearanceSettings()">Guardar apariencia y diseño</button>
+
+            <div class="set-group-label">Tienda y negocio</div>
+
+            <!-- 5. IMAGEN DE MARCA (LOGO Y PORTADA) -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Logo y portada</div>
+                  <div class="set-acc-sub">Ícono de acceso en iPhone e imagen de portada</div>
+                </div>
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <div style="font-size:0.76rem;font-weight:700;color:var(--text-2);margin-bottom:8px">Logo e ícono de iPhone</div>
+                <div class="logo-preview-row">
+                  <div style="flex:1;min-width:0">
+                    <div style="font-size:0.78rem;font-weight:600">Ícono de acceso directo</div>
+                    <div style="font-size:0.7rem;color:var(--muted);margin-top:2px">Se muestra en el encabezado del catálogo y al guardarlo en tu inicio.</div>
+                  </div>
+                  <div class="iphone-icon-demo">
+                    <div class="iphone-icon-box" id="set-iphone-icon"></div>
+                    <span class="iphone-icon-lbl">Proveedor 10</span>
+                  </div>
+                </div>
+                <input type="file" id="set-logo-file" accept="image/*" class="hidden" onchange="handleLogoFileSelect()" />
+                <div style="display:flex;gap:8px;margin-top:10px">
+                  <button type="button" class="btn btn-sm btn-outline" style="flex:1" id="btn-choose-logo" onclick="document.getElementById('set-logo-file').click()">Cambiar logo e ícono</button>
+                  <button type="button" class="btn btn-sm btn-ghost btn-danger-ghost hidden" id="btn-remove-logo" onclick="confirmRemoveLogo()">Restaurar</button>
+                </div>
+
+                <div class="set-sub-divider"></div>
+
+                <div style="font-size:0.76rem;font-weight:700;color:var(--text-2);margin-bottom:8px">Portada del catálogo</div>
+                <div id="admin-cover-preview"></div>
+                <input type="file" id="set-cover-file" accept="image/*" class="hidden" onchange="handleCoverFileSelect()" />
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn btn-sm btn-outline" style="flex:1" id="btn-choose-cover" onclick="document.getElementById('set-cover-file').click()">Cambiar portada</button>
+                  <button type="button" class="btn btn-sm btn-ghost btn-danger-ghost" id="btn-remove-cover" onclick="confirmRemoveCover()">Quitar</button>
+                </div>
+              </div>
+            </details>
+
+            <!-- 6. DATOS DEL NEGOCIO Y REDES -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Datos del negocio y redes</div>
+                  <div class="set-acc-sub">Nombre, bienvenida, regla de precios, WhatsApp y Facebook</div>
+                </div>
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <form id="settings-form">
+                  <div class="form-group">
+                    <label>Nombre de la tienda</label>
+                    <input type="text" id="set-store-name" class="input" required />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Bienvenida</label>
+                      <input type="text" id="set-welcome-title" class="input" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Subtítulo</label>
+                      <input type="text" id="set-welcome-sub" class="input" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Regla de precios (visible en catálogo público y pedido)</label>
+                    <input type="text" id="set-price-rule" class="input" placeholder="Ej. Mayoreo desde 3 pzas · Gran mayoreo desde 12 pzas" />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>WhatsApp (con 52)</label>
+                      <input type="tel" id="set-whatsapp" class="input" required placeholder="527774381053" />
+                    </div>
+                    <div class="form-group">
+                      <label>Teléfono recibos</label>
+                      <input type="text" id="set-receipt-phone" class="input" placeholder="+52 777 438 1053" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Enlace de Facebook</label>
+                    <input type="url" id="set-facebook" class="input" required />
+                  </div>
+                  <button type="submit" id="set-submit" class="btn btn-dark btn-block">Guardar datos y redes</button>
+                </form>
+              </div>
+            </details>
+
+            <!-- 7. CATEGORÍAS -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Categorías del catálogo</div>
+                  <div class="set-acc-sub">Crea o quita las categorías de tus productos</div>
+                </div>
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <div class="cat-chips-wrap" id="admin-cats-list"></div>
+                <div style="display:flex;gap:8px">
+                  <input type="text" id="new-cat-input" class="input" placeholder="Nueva categoría..." />
+                  <button type="button" class="btn btn-sm btn-dark" style="white-space:nowrap" onclick="addCategoryFromInput('new-cat-input')">+ Agregar</button>
+                </div>
+              </div>
+            </details>
+
+            <!-- 8. CUENTA -->
+            <div class="set-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px">
               <div style="min-width:0">
                 <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase">Cuenta</div>
                 <div id="admin-user-email" style="font-size:0.84rem;font-weight:600;margin-top:2px;overflow:hidden;text-overflow:ellipsis"></div>
               </div>
               <button type="button" class="btn btn-sm btn-ghost btn-danger-ghost" onclick="logoutAdmin()">Cerrar sesión</button>
             </div>
+
           </div>
         </section>
 
@@ -5591,7 +5729,7 @@
         const retry = await sb.from('products').update(baseUpdates).eq('id', id);
         error = retry.error;
       }
-      btn.disabled = false; btn.textContent = 'Guardar cambios';
+      btn.disabled = false; btn.textContent = 'Guardar datos y redes';
       if (error) { showToast('Error al guardar'); return; }
       closeEditSheet();
       showToast(missingStatus ? 'Cambios guardados (corre el SQL para guardar estado)' : 'Producto actualizado');
@@ -5909,9 +6047,7 @@
 
     async function saveAppearanceSettings() {
       const btn1 = document.getElementById('btn-save-appearance');
-      const btn2 = document.getElementById('btn-save-layout');
       if (btn1) { btn1.disabled = true; btn1.textContent = 'Guardando...'; }
-      if (btn2) { btn2.disabled = true; btn2.textContent = 'Guardando...'; }
 
       draftUi.show_dark_toggle = document.getElementById('set-show-dark-toggle').checked;
       draftUi.show_product_count = document.getElementById('set-show-count').checked;
@@ -5934,8 +6070,7 @@
         error = retry.error;
       }
 
-      if (btn1) { btn1.disabled = false; btn1.textContent = 'Guardar colores y tipografía'; }
-      if (btn2) { btn2.disabled = false; btn2.textContent = 'Guardar diseño del catálogo'; }
+      if (btn1) { btn1.disabled = false; btn1.textContent = 'Guardar apariencia y diseño'; }
 
       if (error) {
         showToast('Error al guardar la configuración');
