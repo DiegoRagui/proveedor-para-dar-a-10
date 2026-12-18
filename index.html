@@ -2807,6 +2807,18 @@
       font-weight: 600;
     }
 
+
+    /* ================= GESTO REGRESAR DESDE BORDE IZQUIERDO (ESTILO iOS) ================= */
+    .sheet-screen,
+    .receipt-modal {
+      will-change: transform;
+      overscroll-behavior: contain;
+    }
+    .backdrop .action-sheet,
+    .backdrop .modal-box {
+      will-change: transform;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receipt-capture-area, #receipt-capture-area *,
@@ -4359,10 +4371,12 @@
       document.getElementById('confirm-ok-btn').textContent = okLabel || 'Confirmar';
       pendingConfirmFn = fn;
       document.getElementById('confirm-modal').classList.remove('hidden');
+      navPushOverlay('confirm-modal');
     }
-    function closeConfirmModal() {
+    function closeConfirmModal(fromPop) {
       pendingConfirmFn = null;
       document.getElementById('confirm-modal').classList.add('hidden');
+      navPopOverlay('confirm-modal', fromPop);
     }
     async function runConfirmAction() {
       const fn = pendingConfirmFn;
@@ -4896,10 +4910,12 @@
       renderPublicCartSheet();
       document.getElementById('pub-cart-sheet').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      navPushOverlay('pub-cart-sheet');
     }
-    function closePublicCartSheet() {
+    function closePublicCartSheet(fromPop) {
       document.getElementById('pub-cart-sheet').classList.add('hidden');
       document.body.style.overflow = '';
+      navPopOverlay('pub-cart-sheet', fromPop);
     }
     function clearPublicCart() {
       publicCart = {};
@@ -5021,14 +5037,16 @@
       if (scrollArea) scrollArea.scrollTop = 0;
       document.getElementById('lightbox').classList.remove('hidden');
       lockBodyScroll();
+      navPushOverlay('lightbox');
     }
-    function closeLightbox() {
+    function closeLightbox(fromPop) {
       resetLightboxSheetStyle();
       const img = document.getElementById('lb-img');
       img.classList.remove('zoomed');
       document.getElementById('lb-stage').classList.remove('is-zoomed');
       document.getElementById('lightbox').classList.add('hidden');
       unlockBodyScroll();
+      navPopOverlay('lightbox', fromPop);
       if (new URLSearchParams(window.location.search).has('p')) {
         history.replaceState(null, '', window.location.pathname + window.location.hash);
       }
@@ -5647,10 +5665,12 @@
       document.getElementById('checkout-sheet').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       renderCheckoutSheet();
+      navPushOverlay('checkout-sheet');
     }
-    function closeCheckoutSheet() {
+    function closeCheckoutSheet(fromPop) {
       document.getElementById('checkout-sheet').classList.add('hidden');
       document.body.style.overflow = '';
+      navPopOverlay('checkout-sheet', fromPop);
     }
     function setPayMethod(m) {
       currentPayMethod = m;
@@ -5732,8 +5752,12 @@
       document.getElementById('qi-price').value = '';
       document.getElementById('qi-qty').value = '1';
       document.getElementById('quick-item-modal').classList.remove('hidden');
+      navPushOverlay('quick-item-modal');
     }
-    function closeQuickItemModal() { document.getElementById('quick-item-modal').classList.add('hidden'); }
+    function closeQuickItemModal(fromPop) {
+      document.getElementById('quick-item-modal').classList.add('hidden');
+      navPopOverlay('quick-item-modal', fromPop);
+    }
     function addQuickItem() {
       const name = document.getElementById('qi-name').value.trim();
       const price = parseFloat(document.getElementById('qi-price').value);
@@ -5928,11 +5952,13 @@
       renderCorteView();
       document.getElementById('corte-sheet').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      navPushOverlay('corte-sheet');
     }
-    function closeCorteSheet() {
+    function closeCorteSheet(fromPop) {
       document.getElementById('corte-sheet').classList.add('hidden');
       document.body.classList.remove('printing-corte');
       document.body.style.overflow = '';
+      navPopOverlay('corte-sheet', fromPop);
     }
     function renderCorteView() {
       const dayKey = document.getElementById('corte-date-input').value || formatDateOnly(new Date().toISOString());
@@ -6064,8 +6090,13 @@
       applyReceiptEdits();
       document.getElementById('receipt-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      navPushOverlay('receipt-modal');
     }
-    function closeReceiptModal() { document.getElementById('receipt-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+    function closeReceiptModal(fromPop) {
+      document.getElementById('receipt-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      navPopOverlay('receipt-modal', fromPop);
+    }
     function toggleEditReceipt() { document.getElementById('receipt-edit-panel').classList.toggle('hidden'); }
     function applyReceiptEdits() {
       document.getElementById('rc-store-name').textContent = document.getElementById('rc-edit-store').value;
@@ -6241,8 +6272,12 @@
       btns += `<button type="button" class="as-btn danger" onclick="closeActionSheet(); confirmDeleteProductById(${p.id})">Eliminar definitivamente</button>`;
       document.getElementById('as-buttons').innerHTML = btns;
       document.getElementById('action-sheet-wrap').classList.remove('hidden');
+      navPushOverlay('action-sheet-wrap');
     }
-    function closeActionSheet() { document.getElementById('action-sheet-wrap').classList.add('hidden'); }
+    function closeActionSheet(fromPop) {
+      document.getElementById('action-sheet-wrap').classList.add('hidden');
+      navPopOverlay('action-sheet-wrap', fromPop);
+    }
 
     // ================= ACCIONES EN LOTE Y RESPALDO CSV DE PRODUCTOS =================
     function getVisibleAdminProducts() {
@@ -6355,11 +6390,13 @@
           </div>`;
       }
       document.getElementById('bulk-action-modal').classList.remove('hidden');
+      navPushOverlay('bulk-action-modal');
     }
 
-    function closeBulkModal() {
+    function closeBulkModal(fromPop) {
       activeBulkType = null;
       document.getElementById('bulk-action-modal').classList.add('hidden');
+      navPopOverlay('bulk-action-modal', fromPop);
     }
 
     async function applyBulkAction() {
@@ -6436,8 +6473,13 @@
       populateCategorySelect('up-category');
       document.getElementById('upload-sheet').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      navPushOverlay('upload-sheet');
     }
-    function closeUploadSheet() { document.getElementById('upload-sheet').classList.add('hidden'); document.body.style.overflow = ''; }
+    function closeUploadSheet(fromPop) {
+      document.getElementById('upload-sheet').classList.add('hidden');
+      document.body.style.overflow = '';
+      navPopOverlay('upload-sheet', fromPop);
+    }
     function toggleInlineNewCat() {
       const row = document.getElementById('up-new-cat-row');
       row.classList.toggle('hidden');
@@ -6521,8 +6563,14 @@
       populateCategorySelect('ed-category', p.category);
       document.getElementById('edit-sheet').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      navPushOverlay('edit-sheet');
     }
-    function closeEditSheet() { pendingEditBlob = null; document.getElementById('edit-sheet').classList.add('hidden'); document.body.style.overflow = ''; }
+    function closeEditSheet(fromPop) {
+      pendingEditBlob = null;
+      document.getElementById('edit-sheet').classList.add('hidden');
+      document.body.style.overflow = '';
+      navPopOverlay('edit-sheet', fromPop);
+    }
     async function previewEditPhoto() {
       const f = document.getElementById('ed-new-file').files[0]; if (!f) return;
       document.getElementById('ed-file-note').textContent = 'Comprimiendo...';
@@ -6952,10 +7000,12 @@
         });
       }
       document.getElementById('qr-modal').classList.remove('hidden');
+      navPushOverlay('qr-modal');
     }
 
-    function closeQrModal() {
+    function closeQrModal(fromPop) {
       document.getElementById('qr-modal').classList.add('hidden');
+      navPopOverlay('qr-modal', fromPop);
     }
 
     function downloadQrPNG() {
@@ -7105,6 +7155,200 @@
       }
     }
 
+
+    // ================= NAVEGACIÓN CON HISTORIAL Y GESTO REGRESAR iOS =================
+    const _overlayStack = [];
+    let _isClosingFromPop = false;
+    let _ignorePopCount = 0;
+
+    function getOverlayCloseFn(id) {
+      const map = {
+        'pub-cart-sheet': () => closePublicCartSheet(true),
+        'lightbox': () => closeLightbox(true),
+        'checkout-sheet': () => closeCheckoutSheet(true),
+        'corte-sheet': () => closeCorteSheet(true),
+        'receipt-modal': () => closeReceiptModal(true),
+        'upload-sheet': () => closeUploadSheet(true),
+        'edit-sheet': () => closeEditSheet(true),
+        'action-sheet-wrap': () => closeActionSheet(true),
+        'quick-item-modal': () => closeQuickItemModal(true),
+        'confirm-modal': () => closeConfirmModal(true),
+        'qr-modal': () => closeQrModal(true),
+        'bulk-action-modal': () => closeBulkModal(true)
+      };
+      return map[id] || null;
+    }
+
+    function navPushOverlay(id) {
+      if (_overlayStack[_overlayStack.length - 1] === id) return;
+      _overlayStack.push(id);
+      try {
+        history.pushState({ p10Overlay: id, depth: _overlayStack.length }, '', window.location.href);
+      } catch (e) {}
+    }
+
+    function navPopOverlay(id, fromPop) {
+      const idx = _overlayStack.lastIndexOf(id);
+      if (idx === -1) return;
+      _overlayStack.splice(idx, 1);
+      if (!fromPop && !_isClosingFromPop) {
+        try {
+          if (history.state && history.state.p10Overlay === id) {
+            _ignorePopCount++;
+            history.back();
+          }
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (_ignorePopCount > 0) {
+        _ignorePopCount--;
+        return;
+      }
+      if (_overlayStack.length > 0) {
+        const topId = _overlayStack[_overlayStack.length - 1];
+        const fn = getOverlayCloseFn(topId);
+        if (fn) {
+          _isClosingFromPop = true;
+          try { fn(); } finally { _isClosingFromPop = false; }
+        }
+      }
+    });
+
+    // Detector global de arrastre desde el borde izquierdo (edge swipe back)
+    function initEdgeSwipeBack() {
+      const IOS_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+      const EDGE_PX = 28;
+      let tracking = false;
+      let startX = 0, startY = 0, startTime = 0, lastDx = 0;
+      let activeId = null;
+      let targetEl = null;
+      let activeAnim = null;
+
+      function getSwipeTarget(id) {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return null;
+        if (id === 'lightbox') return el.querySelector('.pd-sheet') || el;
+        if (id === 'action-sheet-wrap') return el.querySelector('.action-sheet') || el;
+        if (id === 'quick-item-modal' || id === 'confirm-modal' || id === 'qr-modal' || id === 'bulk-action-modal') {
+          return el.querySelector('.modal-box') || el;
+        }
+        return el;
+      }
+
+      function clearAnim() {
+        if (activeAnim) { activeAnim.cancel(); activeAnim = null; }
+        if (targetEl) {
+          targetEl.style.transform = '';
+          targetEl.style.opacity = '';
+        }
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        if (_overlayStack.length === 0) return;
+        const x = e.touches[0].clientX;
+        if (x > EDGE_PX) return;
+
+        const topId = _overlayStack[_overlayStack.length - 1];
+        const el = getSwipeTarget(topId);
+        if (!el) return;
+
+        // Si el lightbox está con zoom 2x, no interceptar
+        if (topId === 'lightbox') {
+          const img = document.getElementById('lb-img');
+          if (img && img.classList.contains('zoomed')) return;
+        }
+
+        activeId = topId;
+        targetEl = el;
+        startX = x;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+        lastDx = 0;
+        tracking = true;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!tracking || !targetEl || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+
+        if (dx < 0) return;
+        if (Math.abs(dy) > dx * 1.15 && lastDx < 12) {
+          tracking = false;
+          clearAnim();
+          return;
+        }
+
+        e.preventDefault();
+        lastDx = Math.max(0, dx);
+        const reduce = document.body.classList.contains('reduce-motion');
+        if (!reduce) {
+          const op = Math.max(0.55, 1 - lastDx / (window.innerWidth * 1.6));
+          targetEl.style.transform = `translateX(${lastDx}px)`;
+          targetEl.style.opacity = String(op);
+        }
+      }, { passive: false });
+
+      function finishEdgeSwipe() {
+        if (!tracking) return;
+        const id = activeId;
+        const el = targetEl;
+        const dx = lastDx;
+        const dt = Date.now() - startTime;
+        tracking = false;
+        activeId = null;
+
+        if (!el || !id) return;
+        const shouldClose = dx > 90 || (dx > 42 && dt < 240);
+        const reduce = document.body.classList.contains('reduce-motion');
+        const closeFn = getOverlayCloseFn(id);
+
+        if (shouldClose && closeFn) {
+          if (!reduce && typeof el.animate === 'function') {
+            const endX = window.innerWidth;
+            const curT = el.style.transform || `translateX(${dx}px)`;
+            const curO = el.style.opacity || '1';
+            el.style.transform = '';
+            el.style.opacity = '';
+            activeAnim = el.animate(
+              [{ transform: curT, opacity: curO }, { transform: `translateX(${endX}px)`, opacity: 0.4 }],
+              { duration: 220, easing: IOS_EASE, fill: 'forwards' }
+            );
+            activeAnim.onfinish = () => {
+              clearAnim();
+              targetEl = null;
+              closeFn();
+            };
+          } else {
+            clearAnim();
+            targetEl = null;
+            closeFn();
+          }
+        } else {
+          if (!reduce && dx > 4 && typeof el.animate === 'function') {
+            const curT = el.style.transform || `translateX(${dx}px)`;
+            const curO = el.style.opacity || '1';
+            el.style.transform = '';
+            el.style.opacity = '';
+            activeAnim = el.animate(
+              [{ transform: curT, opacity: curO }, { transform: 'translateX(0px)', opacity: 1 }],
+              { duration: 260, easing: IOS_EASE }
+            );
+            activeAnim.onfinish = () => { clearAnim(); targetEl = null; };
+          } else {
+            clearAnim();
+            targetEl = null;
+          }
+        }
+      }
+
+      document.addEventListener('touchend', finishEdgeSwipe, { passive: true });
+      document.addEventListener('touchcancel', finishEdgeSwipe, { passive: true });
+    }
+
     // ================= ANIMACIÓN SUAVE TIPO iOS PARA ACORDEONES =================
     function initSmoothAccordions() {
       const IOS_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
@@ -7193,6 +7437,7 @@
     }
 
     // ================= INICIO =================
+    initEdgeSwipeBack();
     initSmoothAccordions();
     applyLogos();
     applyThemeAndBanner();
