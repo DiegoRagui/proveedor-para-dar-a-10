@@ -2369,6 +2369,12 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
+      transition: box-shadow 0.32s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.25s ease;
+      will-change: height;
+    }
+    details.set-acc[open] {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
     }
     details.set-acc > summary {
       list-style: none;
@@ -2379,6 +2385,8 @@
       justify-content: space-between;
       gap: 10px;
       user-select: none;
+      transition: background-color 0.18s ease, border-color 0.2s ease;
+      border-bottom: 1px solid transparent;
     }
     details.set-acc > summary::-webkit-details-marker { display: none; }
     details.set-acc > summary:active { background: var(--subtle); }
@@ -2409,17 +2417,25 @@
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
-      transition: transform 0.2s ease;
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), stroke 0.22s ease;
     }
     details.set-acc[open] > summary {
-      border-bottom: 1px solid var(--border);
+      border-bottom-color: var(--border);
+    }
+    details.set-acc.is-closing > summary {
+      border-bottom-color: transparent;
     }
     details.set-acc[open] .set-acc-chev {
       transform: rotate(180deg);
       stroke: var(--text);
     }
+    details.set-acc.is-closing .set-acc-chev {
+      transform: rotate(0deg);
+      stroke: var(--hint);
+    }
     .set-acc-body {
       padding: 14px;
+      will-change: transform, opacity;
     }
     .set-sub-divider {
       height: 1px;
@@ -5729,7 +5745,7 @@
         const retry = await sb.from('products').update(baseUpdates).eq('id', id);
         error = retry.error;
       }
-      btn.disabled = false; btn.textContent = 'Guardar datos y redes';
+      btn.disabled = false; btn.textContent = 'Guardar cambios';
       if (error) { showToast('Error al guardar'); return; }
       closeEditSheet();
       showToast(missingStatus ? 'Cambios guardados (corre el SQL para guardar estado)' : 'Producto actualizado');
@@ -6185,13 +6201,102 @@
         const retry = await sb.from('store_settings').update(baseUpdates).eq('id', 1);
         error = retry.error;
       }
-      btn.disabled = false; btn.textContent = 'Guardar cambios';
+      btn.disabled = false; btn.textContent = 'Guardar datos y redes';
       if (error) { showToast('Error al guardar'); return; }
       showToast(missingRuleCol ? 'Cambios guardados (corre el SQL para regla de precios)' : 'Cambios guardados');
       await loadPublicData();
     });
 
+
+    // ================= ANIMACIÓN SUAVE TIPO iOS PARA ACORDEONES =================
+    function initSmoothAccordions() {
+      const IOS_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+      document.querySelectorAll('details.set-acc, details.subtle-acc').forEach((el) => {
+        if (el.dataset.smoothInit === '1') return;
+        el.dataset.smoothInit = '1';
+        const summary = el.querySelector(':scope > summary');
+        const content = el.querySelector(':scope > .set-acc-body') || summary?.nextElementSibling;
+        if (!summary || !content || typeof el.animate !== 'function') return;
+
+        let anim = null;
+        let bodyAnim = null;
+        let isClosing = false;
+        let isExpanding = false;
+
+        function cancelAnims() {
+          if (anim) { anim.cancel(); anim = null; }
+          if (bodyAnim) { bodyAnim.cancel(); bodyAnim = null; }
+        }
+
+        function finish(open) {
+          el.open = open;
+          anim = null;
+          bodyAnim = null;
+          isClosing = false;
+          isExpanding = false;
+          el.classList.remove('is-closing');
+          el.style.height = '';
+          el.style.overflow = '';
+        }
+
+        function shrink() {
+          isClosing = true;
+          isExpanding = false;
+          el.classList.add('is-closing');
+          const startHeight = `${el.offsetHeight}px`;
+          const endHeight = `${summary.offsetHeight}px`;
+          cancelAnims();
+          el.style.overflow = 'hidden';
+          anim = el.animate(
+            { height: [startHeight, endHeight] },
+            { duration: 280, easing: IOS_EASE }
+          );
+          bodyAnim = content.animate(
+            { opacity: [1, 0], transform: ['translateY(0px)', 'translateY(-6px)'] },
+            { duration: 200, easing: 'ease-out', fill: 'forwards' }
+          );
+          anim.onfinish = () => {
+            if (bodyAnim) bodyAnim.cancel();
+            finish(false);
+          };
+          anim.oncancel = () => { isClosing = false; };
+        }
+
+        function expand() {
+          isExpanding = true;
+          isClosing = false;
+          el.classList.remove('is-closing');
+          const startHeight = `${el.offsetHeight}px`;
+          el.open = true;
+          const endHeight = `${summary.offsetHeight + content.offsetHeight}px`;
+          cancelAnims();
+          el.style.overflow = 'hidden';
+          anim = el.animate(
+            { height: [startHeight, endHeight] },
+            { duration: 360, easing: IOS_EASE }
+          );
+          bodyAnim = content.animate(
+            { opacity: [0, 1], transform: ['translateY(-8px)', 'translateY(0px)'] },
+            { duration: 300, easing: IOS_EASE }
+          );
+          anim.onfinish = () => finish(true);
+          anim.oncancel = () => { isExpanding = false; };
+        }
+
+        summary.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (isClosing || !el.open) {
+            el.style.height = `${el.offsetHeight}px`;
+            window.requestAnimationFrame(() => expand());
+          } else if (isExpanding || el.open) {
+            shrink();
+          }
+        });
+      });
+    }
+
     // ================= INICIO =================
+    initSmoothAccordions();
     applyLogos();
     applyThemeAndBanner();
     handleRoute();
