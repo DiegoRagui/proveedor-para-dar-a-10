@@ -2819,6 +2819,125 @@
       will-change: transform;
     }
 
+
+    /* ================= CONFIGURACIÓN PERSONALIZABLE DEL PORTAL ADMIN ================= */
+    /* Tema Gris Neutro */
+    #admin-view[data-admin-theme="neutral"] {
+      background: #eceef2;
+    }
+    #admin-view[data-admin-theme="neutral"] #tab-ajustes .set-card,
+    #admin-view[data-admin-theme="neutral"] #tab-ajustes details.set-acc {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--border);
+    }
+
+    /* Tema Grafito Oscuro */
+    #admin-view[data-admin-theme="dark"] {
+      background: #0b1120;
+      color: #f1f5f9;
+      --bg: #0b1120;
+      --surface: #111827;
+      --subtle: #1e293b;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --hint: #64748b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --primary: #3b82f6;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.35);
+    }
+    #admin-view[data-admin-theme="dark"] .admin-topbar,
+    #admin-view[data-admin-theme="dark"] .pos-toolbar,
+    #admin-view[data-admin-theme="dark"] .prod-toolbar,
+    #admin-view[data-admin-theme="dark"] .group-list,
+    #admin-view[data-admin-theme="dark"] .pos-list,
+    #admin-view[data-admin-theme="dark"] .kpi-light,
+    #admin-view[data-admin-theme="dark"] .login-card {
+      background: #111827;
+      border-color: #1e293b;
+      color: #f8fafc;
+    }
+    #admin-view[data-admin-theme="dark"] .pos-card {
+      background: #111827;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    }
+    #admin-view[data-admin-theme="dark"] .bottom-nav {
+      background: rgba(15, 23, 42, 0.86);
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+    #admin-view[data-admin-theme="dark"] .bottom-nav .nav-btn.active {
+      color: #f8fafc;
+    }
+    #admin-view[data-admin-theme="dark"] .bottom-nav .nav-btn.active::before {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    #admin-view[data-admin-theme="dark"] #tab-ajustes .set-card,
+    #admin-view[data-admin-theme="dark"] #tab-ajustes details.set-acc {
+      background: rgba(17, 24, 39, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+    #admin-view[data-admin-theme="dark"] #tab-ajustes details.set-acc[open] {
+      background: rgba(17, 24, 39, 0.96);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    #admin-view[data-admin-theme="dark"] .input,
+    #admin-view[data-admin-theme="dark"] .select,
+    #admin-view[data-admin-theme="dark"] .textarea {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    #admin-view[data-admin-theme="dark"] .icon-btn,
+    #admin-view[data-admin-theme="dark"] .more-btn,
+    #admin-view[data-admin-theme="dark"] .btn-outline,
+    #admin-view[data-admin-theme="dark"] .theme-opt,
+    #admin-view[data-admin-theme="dark"] .font-opt,
+    #admin-view[data-admin-theme="dark"] .color-control-row,
+    #admin-view[data-admin-theme="dark"] .saved-slot,
+    #admin-view[data-admin-theme="dark"] .logo-preview-row {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    /* Intensidad del efecto Liquid Glass en Admin */
+    #admin-view[data-admin-glass="low"] .bottom-nav,
+    #admin-view[data-admin-glass="low"] #tab-ajustes .set-card,
+    #admin-view[data-admin-glass="low"] #tab-ajustes details.set-acc {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    #admin-view[data-admin-glass="low"] .bottom-nav {
+      background: #ffffff;
+    }
+    #admin-view[data-admin-glass="low"][data-admin-theme="dark"] .bottom-nav {
+      background: #0f172a;
+    }
+
+    /* Ocultar #ID en Vender si el admin lo desactiva */
+    #admin-view.hide-pos-ids .badge-code {
+      display: none !important;
+    }
+
+    /* Densidad compacta en Vender */
+    #admin-view[data-admin-density="compact"] .pos-grid {
+      gap: 6px;
+      padding: 8px;
+    }
+    #admin-view[data-admin-density="compact"] .pos-meta {
+      padding: 4px 6px 6px;
+    }
+    #admin-view[data-admin-density="compact"] .pos-name {
+      font-size: 0.7rem;
+    }
+    #admin-view[data-admin-density="compact"] .pos-price {
+      font-size: 0.8rem;
+    }
+
     @media print {
       body * { visibility: hidden; }
       #receipt-capture-area, #receipt-capture-area *,
@@ -3563,6 +3682,88 @@
               </div>
             </details>
 
+            <!-- 7A. CONFIGURACIÓN DEL PORTAL ADMIN -->
+            <details class="set-acc">
+              <summary>
+                <div class="set-acc-head">
+                  <div class="set-acc-title">Apariencia y flujo del Admin</div>
+                  <div class="set-acc-sub">Tema del panel, vista de Vender, efectivo rápido y fondo de caja</div>
+                </div>
+                <svg class="set-acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="set-acc-body">
+                <div class="form-group" style="margin-bottom:10px">
+                  <label>Tema del panel Admin</label>
+                  <div class="segmented-3" id="set-admin-theme-tabs" style="margin-bottom:0">
+                    <button type="button" class="seg-btn active" data-at="glass" onclick="pickAdminTheme('glass')">Cristal</button>
+                    <button type="button" class="seg-btn" data-at="neutral" onclick="pickAdminTheme('neutral')">Neutro</button>
+                    <button type="button" class="seg-btn" data-at="dark" onclick="pickAdminTheme('dark')">Grafito</button>
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600">Desenfoque Liquid Glass en Admin</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">Desactívalo si notas lentitud en algún equipo</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="set-admin-glass" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Vista inicial de Vender</label>
+                    <select id="set-admin-pos-view" class="select">
+                      <option value="grid">Cuadrícula</option>
+                      <option value="list">Lista</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Densidad de tarjetas</label>
+                    <select id="set-admin-density" class="select">
+                      <option value="normal">Normal</option>
+                      <option value="compact">Compacta</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="toggle-row">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600">Mostrar #ID en tarjetas de Vender</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">Útil para ubicar productos rápido</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="set-admin-show-ids" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Tarifa por defecto</label>
+                    <select id="set-admin-tariff" class="select">
+                      <option value="Mayoreo">Mayoreo</option>
+                      <option value="Gran Mayoreo">Gran Mayoreo</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Fondo inicial caja ($)</label>
+                    <input type="number" step="1" min="0" inputmode="numeric" id="set-admin-fondo" class="input" value="0" placeholder="0" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Botones de efectivo rápido en Cobro</label>
+                  <input type="text" id="set-admin-quick-cash" class="input" value="100, 200, 500" placeholder="Ej. 50, 100, 200, 500" />
+                  <div class="form-hint">Escribe hasta 3 montos separados por coma (además del botón Exacto).</div>
+                </div>
+
+                <button type="button" id="btn-save-admin-ui" class="btn btn-dark btn-block" onclick="saveAdminUiSettings()">Guardar ajustes del Admin</button>
+              </div>
+            </details>
+
             <!-- 7B. RESPALDO DE AJUSTES (EXPORTAR / RESTAURAR JSON) -->
             <details class="set-acc">
               <summary>
@@ -4233,7 +4434,17 @@
       new_badge_days: 5,
       gran_mayoreo_min: 1000,
       enable_motion: true,
-      receipt_footer_text: 'Favor de revisar la mercancía al recibir y/o salir de la tienda.'
+      receipt_footer_text: 'Favor de revisar la mercancía al recibir y/o salir de la tienda.',
+      admin_ui: {
+        theme: 'glass',
+        glass: 'full',
+        pos_default_view: 'grid',
+        pos_density: 'normal',
+        show_pos_ids: true,
+        default_tariff: 'Mayoreo',
+        quick_cash: '100, 200, 500',
+        default_fondo_caja: 0
+      }
     };
     let draftThemeBg = 'classic';
     let draftThemeAccent = '#1d4ed8';
@@ -4268,6 +4479,60 @@
     function isMissingColError(err) {
       if (!err) return false;
       return err.code === '42703' || err.code === 'PGRST204' || /column|schema cache/i.test(err.message || '');
+    }
+
+
+    // ================= NUMERACIÓN VISUAL DE PRODUCTOS (#) =================
+    const PROD_NUM_KEY = 'p10_prod_num_map_v1';
+
+    function getProductDisplayMap() {
+      let saved = {};
+      try {
+        const raw = localStorage.getItem(PROD_NUM_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        if (parsed && typeof parsed === 'object') saved = parsed;
+      } catch {}
+
+      // Orden cronológico estable (más antiguo = 1, o por created_at)
+      const ordered = [...products].sort((a, b) => {
+        const ta = new Date(a.created_at || 0).getTime();
+        const tb = new Date(b.created_at || 0).getTime();
+        if (ta !== tb) return ta - tb;
+        return Number(a.id || 0) - Number(b.id || 0);
+      });
+
+      const usedNums = new Set();
+      const map = {};
+
+      // 1. Mantener numeración previa en productos AGOTADOS o PAUSADOS (y en existentes si es válida)
+      ordered.forEach(p => {
+        const st = getProdStatus(p);
+        const prev = parseInt(saved[String(p.id)], 10);
+        if (prev > 0 && !usedNums.has(prev) && st !== 'active') {
+          map[String(p.id)] = prev;
+          usedNums.add(prev);
+        }
+      });
+
+      // 2. Asignar números consecutivos 1..N a productos activos (y a nuevos sin número)
+      let nextNum = 1;
+      ordered.forEach(p => {
+        const key = String(p.id);
+        if (map[key]) return;
+        while (usedNums.has(nextNum)) nextNum++;
+        map[key] = nextNum;
+        usedNums.add(nextNum);
+        nextNum++;
+      });
+
+      try { localStorage.setItem(PROD_NUM_KEY, JSON.stringify(map)); } catch {}
+      return map;
+    }
+
+    function getProductDisplayNum(p) {
+      if (!p) return '';
+      const map = getProductDisplayMap();
+      return map[String(p.id)] || p.id;
     }
 
     function getProdStatus(p) {
@@ -4563,6 +4828,7 @@
       const accent = settings.theme_accent || '#1d4ed8';
       const isDark = effectiveTheme === 'dark';
       document.body.classList.toggle('reduce-motion', ui.enable_motion === false);
+      applyAdminUiConfig();
 
       ['public-view', 'lightbox', 'pub-cart-sheet'].forEach(id => {
         const el = document.getElementById(id);
@@ -5520,7 +5786,7 @@
       const q = (document.getElementById('pos-search').value || '').trim().toLowerCase();
       const list = activeProds.filter(p => {
         const matchCat = posCategory === 'Todo' || p.category === posCategory;
-        const matchQ = !q || (p.name || '').toLowerCase().includes(q) || ('#' + p.id).includes(q) || String(p.id) === q;
+        const dispNum = getProductDisplayNum(p); const matchQ = !q || (p.name || '').toLowerCase().includes(q) || ('#' + dispNum).includes(q) || String(dispNum) === q || ('#' + p.id).includes(q) || String(p.id) === q;
         return matchCat && matchQ;
       });
       const container = document.getElementById('pos-catalog-container');
@@ -5548,7 +5814,7 @@
             <div class="pos-card ${qty > 0 ? 'in-cart' : ''}" data-pid="${p.id}" onclick="addCatalogItemToCart(${p.id})">
               <div class="pos-thumb">
                 <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
-                <span class="badge-code">#${p.id}</span>
+                <span class="badge-code">#${getProductDisplayNum(p)}</span>
                 ${qty > 0 ? `<span class="pos-qty-badge">${qty}</span>` : ''}
               </div>
               <div class="pos-meta">
@@ -5566,7 +5832,7 @@
               <img src="${escapeHtml(p.image_url)}" alt="" loading="lazy" />
               <div style="flex:1;min-width:0">
                 <div style="font-size:0.88rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(p.name)}</div>
-                <div style="font-size:0.74rem;color:var(--muted)">#${p.id} · ${escapeHtml(p.category)}</div>
+                <div style="font-size:0.74rem;color:var(--muted)">#${getProductDisplayNum(p)} · ${escapeHtml(p.category)}</div>
               </div>
               <div class="pos-list-right" style="display:flex;align-items:center;gap:8px;flex-shrink:0">
                 ${qty > 0 ? `<span class="pos-qty-badge" style="position:static">${qty}</span>` : ''}
@@ -5947,7 +6213,7 @@
     }
     function openCorteSheet() {
       document.getElementById('corte-date-input').value = formatDateOnly(new Date().toISOString());
-      document.getElementById('arq-fondo').value = '';
+      const _df = getAdminUiConfig().default_fondo_caja; document.getElementById('arq-fondo').value = _df > 0 ? _df : '';
       document.getElementById('arq-contado').value = '';
       renderCorteView();
       document.getElementById('corte-sheet').classList.remove('hidden');
@@ -6216,7 +6482,7 @@
         const st = getProdStatus(p);
         const matchSt = adminStatusTab === 'all' || st === adminStatusTab;
         const matchCat = adminProdCategory === 'Todo' || p.category === adminProdCategory;
-        const matchQ = !q || (p.name || '').toLowerCase().includes(q) || String(p.id).includes(q);
+        const dispNum = getProductDisplayNum(p); const matchQ = !q || (p.name || '').toLowerCase().includes(q) || ('#' + dispNum).includes(q) || String(dispNum).includes(q) || String(p.id).includes(q);
         return matchSt && matchCat && matchQ;
       });
       const wrap = document.getElementById('admin-prod-wrap');
@@ -6250,7 +6516,7 @@
                   ${specBadge}
                   ${adminStatusTab === 'all' ? statusBadge : ''}
                 </div>
-                <div class="prod-row-sub">#${p.id} · ${escapeHtml(p.category)} · May. ${fmtPriceShort(p.price_mayoreo)} · Gran ${fmtPriceShort(p.price_gran_mayoreo)}</div>
+                <div class="prod-row-sub">#${getProductDisplayNum(p)} · ${escapeHtml(p.category)} · May. ${fmtPriceShort(p.price_mayoreo)} · Gran ${fmtPriceShort(p.price_gran_mayoreo)}</div>
               </div>
             </div>
             ${bulkMode ? '' : `<button type="button" class="more-btn" onclick="openActionSheet(${p.id})" aria-label="Opciones">⋯</button>`}
@@ -6263,7 +6529,7 @@
       const p = products.find(x => x.id === id);
       if (!p) return;
       const st = getProdStatus(p);
-      document.getElementById('as-title').textContent = `#${p.id} · ${p.name}`;
+      document.getElementById('as-title').textContent = `#${getProductDisplayNum(p)} · ${p.name}`;
       document.getElementById('as-sub').textContent = `May. ${fmtPriceShort(p.price_mayoreo)} · Gran ${fmtPriceShort(p.price_gran_mayoreo)}`;
       let btns = `<button type="button" class="as-btn" onclick="closeActionSheet(); openEditSheet(${p.id})">Editar producto</button>`;
       if (st !== 'active') btns += `<button type="button" class="as-btn ok" onclick="closeActionSheet(); setProductStatus(${p.id}, 'active')">Reactivar al catálogo</button>`;
@@ -6550,7 +6816,7 @@
       const p = products.find(x => x.id === id); if (!p) return;
       pendingEditBlob = null;
       document.getElementById('ed-id').value = p.id;
-      document.getElementById('ed-id-label').textContent = p.id;
+      document.getElementById('ed-id-label').textContent = getProductDisplayNum(p);
       document.getElementById('ed-status').value = getProdStatus(p);
       document.getElementById('ed-badge').value = p.badge || '';
       document.getElementById('ed-name').value = p.name;
@@ -6628,7 +6894,7 @@
     }
     function confirmDeleteProductById(id) {
       const p = products.find(x => x.id === id); if (!p) return;
-      openConfirmModal('Eliminar producto', `¿Quitar #${p.id} ${p.name} del catálogo definitivamente?`, 'Eliminar', async () => {
+      openConfirmModal('Eliminar producto', `¿Quitar #${getProductDisplayNum(p)} ${p.name} del catálogo definitivamente?`, 'Eliminar', async () => {
         const { error } = await sb.from('products').delete().eq('id', id);
         if (error) { showToast('Error al eliminar'); return; }
         const marker = '/object/public/catalogo/';
@@ -6638,6 +6904,31 @@
         }
         cart = cart.filter(c => c.id !== id);
         delete publicCart[id]; savePublicCartStorage();
+        try {
+          const rawMap = JSON.parse(localStorage.getItem(PROD_NUM_KEY) || '{}');
+          delete rawMap[String(id)];
+          // Recompactar números de activos eliminando el hueco
+          const rem = products.filter(x => x.id !== id).sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0) || Number(a.id) - Number(b.id));
+          const locked = new Set();
+          const nextMap = {};
+          rem.forEach(x => {
+            const st = getProdStatus(x);
+            const prev = parseInt(rawMap[String(x.id)], 10);
+            if (st !== 'active' && prev > 0 && !locked.has(prev)) {
+              nextMap[String(x.id)] = prev;
+              locked.add(prev);
+            }
+          });
+          let n = 1;
+          rem.forEach(x => {
+            if (nextMap[String(x.id)]) return;
+            while (locked.has(n)) n++;
+            nextMap[String(x.id)] = n;
+            locked.add(n);
+            n++;
+          });
+          localStorage.setItem(PROD_NUM_KEY, JSON.stringify(nextMap));
+        } catch {}
         closeEditSheet(); showToast('Producto eliminado');
         await loadPublicData(); updateCheckoutBar();
       });
@@ -6676,6 +6967,7 @@
       const elRcFoot = document.getElementById('set-rc-footer');
       if (elRcFoot) elRcFoot.value = ui.receipt_footer_text != null ? ui.receipt_footer_text : 'Favor de revisar la mercancía al recibir y/o salir de la tienda.';
       toggleNewDaysRow();
+      populateAdminUiForm();
       renderSavedPaletteControls();
       pickThemeBg(settings.theme_bg || 'classic', true);
       pickThemeAccent(settings.theme_accent || '#1d4ed8', true);
@@ -7092,6 +7384,128 @@
     });
 
 
+
+
+    // ================= CONFIGURACIÓN PERSONALIZADA DEL PORTAL ADMIN =================
+    let draftAdminTheme = 'glass';
+    let _adminDefaultsApplied = false;
+
+    function getAdminUiConfig() {
+      const ui = getUiConfig();
+      const raw = (ui.admin_ui && typeof ui.admin_ui === 'object') ? ui.admin_ui : {};
+      return {
+        theme: raw.theme || 'glass',
+        glass: raw.glass || 'full',
+        pos_default_view: raw.pos_default_view === 'list' ? 'list' : 'grid',
+        pos_density: raw.pos_density === 'compact' ? 'compact' : 'normal',
+        show_pos_ids: raw.show_pos_ids !== false,
+        default_tariff: raw.default_tariff === 'Gran Mayoreo' ? 'Gran Mayoreo' : 'Mayoreo',
+        quick_cash: typeof raw.quick_cash === 'string' && raw.quick_cash.trim() ? raw.quick_cash.trim() : '100, 200, 500',
+        default_fondo_caja: Number(raw.default_fondo_caja) > 0 ? Number(raw.default_fondo_caja) : 0
+      };
+    }
+
+    function applyAdminUiConfig() {
+      const aui = getAdminUiConfig();
+      const view = document.getElementById('admin-view');
+      if (view) {
+        view.setAttribute('data-admin-theme', aui.theme);
+        view.setAttribute('data-admin-glass', aui.glass);
+        view.setAttribute('data-admin-density', aui.pos_density);
+        view.classList.toggle('hide-pos-ids', !aui.show_pos_ids);
+      }
+
+      // Actualizar botones de efectivo rápido en Cobro
+      const qcRow = document.querySelector('.quick-cash-row');
+      if (qcRow) {
+        const amounts = aui.quick_cash.split(',')
+          .map(s => parseFloat(s.trim()))
+          .filter(n => !isNaN(n) && n > 0)
+          .slice(0, 3);
+        const list = amounts.length > 0 ? amounts : [100, 200, 500];
+        qcRow.innerHTML = `<button type="button" class="qc-btn" onclick="setQuickCash('exact')">Exacto</button>` +
+          list.map(amt => `<button type="button" class="qc-btn" onclick="setQuickCash(${amt})">$${Number.isInteger(amt) ? amt : amt.toFixed(2)}</button>`).join('');
+      }
+
+      // Aplicar defaults de vista y tarifa solo una vez al iniciar sesión
+      if (!_adminDefaultsApplied) {
+        _adminDefaultsApplied = true;
+        posViewMode = aui.pos_default_view;
+        const posIcon = document.getElementById('pos-view-icon');
+        if (posIcon) {
+          posIcon.innerHTML = posViewMode === 'grid'
+            ? '<path d="M4 6h16M4 12h16M4 18h16"/>'
+            : '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>';
+        }
+        setTariff(aui.default_tariff);
+      }
+    }
+
+    function pickAdminTheme(theme, silent) {
+      draftAdminTheme = theme || 'glass';
+      document.querySelectorAll('#set-admin-theme-tabs .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.at === draftAdminTheme);
+      });
+      if (!silent) {
+        const view = document.getElementById('admin-view');
+        if (view) view.setAttribute('data-admin-theme', draftAdminTheme);
+      }
+    }
+
+    function populateAdminUiForm() {
+      const aui = getAdminUiConfig();
+      pickAdminTheme(aui.theme, true);
+      const elGlass = document.getElementById('set-admin-glass');
+      if (elGlass) elGlass.checked = aui.glass !== 'low';
+      const elView = document.getElementById('set-admin-pos-view');
+      if (elView) elView.value = aui.pos_default_view;
+      const elDens = document.getElementById('set-admin-density');
+      if (elDens) elDens.value = aui.pos_density;
+      const elIds = document.getElementById('set-admin-show-ids');
+      if (elIds) elIds.checked = aui.show_pos_ids;
+      const elTariff = document.getElementById('set-admin-tariff');
+      if (elTariff) elTariff.value = aui.default_tariff;
+      const elFondo = document.getElementById('set-admin-fondo');
+      if (elFondo) elFondo.value = aui.default_fondo_caja || 0;
+      const elQc = document.getElementById('set-admin-quick-cash');
+      if (elQc) elQc.value = aui.quick_cash;
+    }
+
+    async function saveAdminUiSettings() {
+      const btn = document.getElementById('btn-save-admin-ui');
+      if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
+
+      const currentUi = getUiConfig();
+      const newAdminUi = {
+        theme: draftAdminTheme || 'glass',
+        glass: document.getElementById('set-admin-glass')?.checked ? 'full' : 'low',
+        pos_default_view: document.getElementById('set-admin-pos-view')?.value === 'list' ? 'list' : 'grid',
+        pos_density: document.getElementById('set-admin-density')?.value === 'compact' ? 'compact' : 'normal',
+        show_pos_ids: document.getElementById('set-admin-show-ids')?.checked !== false,
+        default_tariff: document.getElementById('set-admin-tariff')?.value === 'Gran Mayoreo' ? 'Gran Mayoreo' : 'Mayoreo',
+        quick_cash: (document.getElementById('set-admin-quick-cash')?.value || '100, 200, 500').trim(),
+        default_fondo_caja: Math.max(0, parseFloat(document.getElementById('set-admin-fondo')?.value) || 0)
+      };
+
+      const nextUiConfig = { ...currentUi, admin_ui: newAdminUi };
+      const { error } = await sb.from('store_settings').update({
+        ui_config: nextUiConfig,
+        updated_at: new Date().toISOString()
+      }).eq('id', 1);
+
+      if (btn) { btn.disabled = false; btn.textContent = 'Guardar ajustes del Admin'; }
+
+      if (error) {
+        showToast(isMissingColError(error) ? 'Ejecuta el SQL de ui_config en Supabase' : 'Error al guardar ajustes del Admin');
+        return;
+      }
+
+      settings.ui_config = nextUiConfig;
+      _adminDefaultsApplied = false;
+      applyAdminUiConfig();
+      renderPosCatalog();
+      showToast('Ajustes del Admin guardados');
+    }
 
     function exportSettingsJSON() {
       const payload = {
